@@ -9,7 +9,7 @@ Watch one PR. The role comes from the caller, not from this skill.
 
 ## Load
 
-1. Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
+1. Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 2. Read `.openship/WATCH.md` (roles, transitions, gate) and the PR's `Issue` / `Spec` / `Brief`.
 3. Role: from the invocation (`as <role>`). Missing → infer from context; ambiguous → ask once.
 4. Confirm the role's lock per `WATCH.md`.

@@ -9,7 +9,7 @@ One issue in, one route out. Read-only except labels, comments, and a reasoned c
 
 ## Preflight
 
-- Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
+- Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 - Read the issue, comments, repo, and `.openship/config.json`.
 - Already `os:ticket` → check the brief and `os:ready`; route to `/os-implement`.
 - Already `os:spec` → route to `/os-tickets`.

@@ -9,7 +9,7 @@ Turn one spec into 3–7 vertical tickets. Each is one author, one context windo
 
 ## Preflight
 
-- Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
+- Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 - Read the spec issue, its comments, `.openship/ARTIFACTS.md`, and `config.json`.
 - Missing spec → chain to `/os-spec` (one more hop). If the spec is fuzzy and the budget allows, `/os-spec` chains to `/os-grill` (the second hop). Announce each hop; stop at two.
 - Spec has open behavior questions → stop; resolve them in the spec first.

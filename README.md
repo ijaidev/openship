@@ -22,7 +22,7 @@ One command, once per repo:
 /os-setup
 ```
 
-`/os-setup` is idempotent. It writes the `## OpenShip` block into `AGENTS.md`, vendors the references into `.openship/`, detects test/lint/build commands, creates labels, and prints the next command. It never creates issues, workflows, or a runner.
+`/os-setup` is idempotent. It writes the `## OpenShip` pointer into `AGENTS.md`, vendors the contract and references into `.openship/`, detects test/lint/build commands, creates labels, and prints the next command. It never creates issues, workflows, or a runner.
 
 ## The loop
 
@@ -80,7 +80,7 @@ PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` 
 skills/
   os-setup/
     SKILL.md
-    assets/          # contract, templates, references, labels, version
+    assets/          # pointer, contract, templates, references, labels, version
   os-grill/SKILL.md
   os-spec/SKILL.md
   os-tickets/SKILL.md
@@ -99,7 +99,7 @@ npx skills update
 /os-setup
 ```
 
-`/os-setup` refreshes the vendored references and the contract block. It never overwrites a locally modified reference without a diff and a yes. The `VERSION` stamp makes a stale install visible.
+`/os-setup` refreshes the vendored contract and references, and the `AGENTS.md` pointer. It never overwrites a locally modified reference without a diff and a yes. The `VERSION` stamp makes a stale install visible.
 
 ## License
 

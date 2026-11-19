@@ -9,7 +9,7 @@ Reviewer mode. Read-only except a granted merge. Review the head SHA, not the au
 
 ## Preflight
 
-- Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
+- Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 - Read `.openship/REVIEW.md`, `.openship/ARTIFACTS.md`, `.openship/WATCH.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
 - Form findings from the spec and diff, not the PR narrative. Re-run one claim.
 - Never review your own PR. If you authored it, stop.

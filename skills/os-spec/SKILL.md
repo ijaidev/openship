@@ -9,7 +9,7 @@ Produce one spec: the sole source of behavior. No code, no tickets.
 
 ## Preflight
 
-- Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
+- Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 - Read `.openship/ARTIFACTS.md` and `.openship/config.json`.
 - If `.openship/` is missing, stop: `Run /os-setup first.`
 - Need a clear problem and outcome. If fuzzy and this is not already the second hop, load `/os-grill` (one more hop), run to its stop, then resume. If this is the second hop, stop and ask for `/os-grill`. Announce: `No clear outcome — grilling first.`

@@ -1,6 +1,6 @@
 ---
 name: os-setup
-description: "Manual. Install or refresh OpenShip in this repo: AGENTS.md contract, .openship references, config, labels. Run when the user asks to set up OpenShip, for example /os-setup."
+description: "Manual. Install or refresh OpenShip in this repo: AGENTS.md pointer, .openship references, config, labels. Run when the user asks to set up OpenShip, for example /os-setup."
 ---
 
 # Setup
@@ -19,15 +19,14 @@ One install per repo. Idempotent. No runner, scheduler, queue, or issues.
 
 Build the full write plan before changing anything.
 
-1. **References.** Target `.openship/{ARTIFACTS,REVIEW,WATCH,DEBUG}.md`, `VERSION`.
+1. **References.** Target `.openship/{CONTRACT,ARTIFACTS,REVIEW,WATCH,DEBUG}.md`, `VERSION`.
    - Missing → copy from `assets/`.
    - Present and identical → skip.
    - Present and different → keep the local copy unless the user approves the diff.
-2. **Contract.** Render `assets/AGENTS.block.md`.
+2. **Pointer.** Render `assets/AGENTS.block.md`.
    - Markers `<!-- os:begin -->` and `<!-- os:end -->` exist → replace the block.
    - No markers → append one blank line, then the block.
    - Preserve every byte outside the markers.
-   - Replace the block’s `Test: … · Lint: … · Build: …` line with the detected commands.
    - Replace `<!-- os:version … -->` with the version from `assets/VERSION`.
 3. **Config.** Merge `assets/config.default.json` into `.openship/config.json`: existing keys win, missing keys are added.
 4. **Commands.** Detect from the repo and propose one line:
@@ -41,7 +40,7 @@ Build the full write plan before changing anything.
 
 - No file changes and every label exists with the expected color and description → print `OpenShip is up to date (<version>).` and stop.
 - Only missing files with no conflicts → apply; os-setup was explicitly invoked.
-- A changed reference, a changed `AGENTS.md` block, or a config value that would change behavior → show one combined diff and ask once.
+- A changed reference, a changed `AGENTS.md` pointer, or a config value that would change behavior → show one combined diff and ask once.
 - Never ask per file.
 
 ## Apply
@@ -49,14 +48,14 @@ Build the full write plan before changing anything.
 ```bash
 SKILL_DIR="<absolute dir of this SKILL.md>"
 mkdir -p .openship
-for f in ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md; do
+for f in CONTRACT.md ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md; do
   [ -e ".openship/$f" ] || cp "$SKILL_DIR/assets/$f" ".openship/$f"
 done
 cp "$SKILL_DIR/assets/VERSION" .openship/VERSION
 ```
 
 - Copy an existing reference only after the user approves its diff; otherwise leave it untouched.
-- Write the merged `AGENTS.md` and `.openship/config.json`, with the detected commands in both. Unknown stays `null` and `discover`.
+- Write the merged `AGENTS.md` and `.openship/config.json`, with the detected commands in `config.json`. Unknown stays `null` and `discover`.
 - Create labels:
 
 ```bash
@@ -87,4 +86,4 @@ Recommend committing `AGENTS.md`, `.openship/`, and `skills-lock.json`.
 
 ## Refresh
 
-After `npx skills update`, run `/os-setup` again. The version stamp exposes a stale block. A locally edited reference is never clobbered without a diff.
+After `npx skills update`, run `/os-setup` again. The version stamp exposes a stale pointer. A locally edited reference is never clobbered without a diff.

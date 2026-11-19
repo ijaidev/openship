@@ -5,7 +5,7 @@ description: "Manual. Interrogate a fuzzy idea into decisions before any spec or
 
 # Grill
 
-Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
+Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 
 Goal: a decision-complete intent in ≤10 questions. No spec, no code, no issue.
 

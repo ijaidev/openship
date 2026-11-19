@@ -9,7 +9,7 @@ Author mode. One ticket, one branch, one PR. Never merge unless the brief names 
 
 ## Preflight
 
-1. Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
+1. Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 2. Read `.openship/ARTIFACTS.md` and `.openship/DEBUG.md`.
 3. Resolve the ticket: `gh issue view N`.
    - Spec, not ticket → chain to `/os-tickets` (one hop; it may create the spec, two total). If the work is still fuzzy, stop and ask for `/os-grill`. Announce each hop.
