@@ -43,6 +43,8 @@ grill → spec → tickets → implement → review → watch → merge
 
 Each skill stands alone. Invoking a downstream skill builds a missing prerequisite on demand — at most two hops — and never skips the producer's checkpoint.
 
+v1 targets GitHub. The skills are harness-agnostic; `gh` is the only forge dependency.
+
 ## The rules that matter
 
 - **One behavior source.** The spec issue states behavior. The ticket narrows scope. The brief is a comment that points at the spec and records decisions. A comment that changes behavior edits the spec first. A one-line fix may have no spec; the ticket is then the only artifact.
@@ -68,7 +70,7 @@ Each skill stands alone. Invoking a downstream skill builds a missing prerequisi
 
 Issue: `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:done`
 
-PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:ready-human`
+PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:approved`
 
 `os:blocked` and `os:wontfix` stop the flow until a human acts. The issue stays `os:in-progress` from claim to merge; review state lives on the PR. The branch locks authorship; PR `os:in-review` locks review.
 

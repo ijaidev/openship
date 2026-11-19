@@ -27,7 +27,7 @@ One behavior source. A comment that changes behavior edits the spec first. A one
 ## State
 
 Issue: `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:done`
-PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:ready-human`
+PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:approved`
 
 `os:blocked` and `os:wontfix` stop the flow until a human acts. The issue stays `os:in-progress` from claim to merge; review state is on the PR. The branch locks authorship; PR `os:in-review` locks review.
 
@@ -42,7 +42,7 @@ PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` 
 
 Default `deliver`. Merge is a per-task grant, not a default. The merger runs the post-merge order: ticket done, frontier promoted, spec closed only when every `R#` is covered.
 
-The reviewer posts a verdict and stops. The author watches through `os:ready-human` until merged or closed.
+The reviewer posts a verdict and stops. The author watches through `os:approved` until merged or closed.
 
 ## Files
 
@@ -52,7 +52,7 @@ The reviewer posts a verdict and stops. The author watches through `os:ready-hum
 - `.openship/WATCH.md` — roles, markers, dedupe, event order, merge gate.
 - `.openship/DEBUG.md` — tight debugging loop.
 - `.openship/EVALS.md` — metrics and eval protocol.
-- `.openship/config.json` — labels, autonomy, commands, spec home.
+- `.openship/config.json` — autonomy, watch, commands, spec home.
 
 ## Skills
 

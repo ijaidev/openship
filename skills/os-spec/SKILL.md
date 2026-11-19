@@ -45,7 +45,7 @@ Print the URL and: `Next: /os-tickets #N.`
 
 - `config.specHome = "issue"` (default): the issue is the only copy.
 - `"repo"`: write `specs/<slug>.md`, then open an issue whose body is a pointer. One copy, never both.
-- No forge or no auth: use `"repo"` and say the GitHub steps were skipped.
+- No GitHub auth: use `"repo"` and say the GitHub steps were skipped.
 
 ## Rules
 

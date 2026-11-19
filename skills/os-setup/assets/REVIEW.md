@@ -2,7 +2,7 @@
 
 ## Scope
 
-Review the head SHA, not the author's report. Read, in order: spec → ticket → brief → comments newer than `brief.at` → diff → checks.
+Review the head SHA, not the author's report. Read spec → ticket → brief → comments newer than `brief.at` → diff → checks, before the PR narrative. Re-run one claim.
 
 ## Two axes
 
@@ -18,6 +18,8 @@ Review the head SHA, not the author's report. Read, in order: spec → ticket �
 ## Quality checks
 
 - Tests fail before the fix and pass after; they assert behavior, not implementation. A snapshot or assertion-free test is not proof.
+- Behavior: drive the real surface once. Tests alone are `best-effort`.
+- Fresh context: prefer a session that did not write the code; a separate thread is enough.
 - Security: trust boundaries, authorization, injection, secrets, and data exposure.
 - Operability: failure modes, retries, timeouts, logs, migrations, rollback.
 
@@ -25,13 +27,24 @@ Review the head SHA, not the author's report. Read, in order: spec → ticket �
 
 - A finding survives only when a run proves it. A spec violation is proved by quoting the spec.
 - A finding needs a concrete failure, a spec violation, or a plausible exploit path.
-- Do not trust the PR body; spot-check its claimed commands.
+- Do not trust the PR body; re-run at least one claimed command. For behavior, drive the surface; if you cannot, verdict `BLOCKED`, not `APPROVE`.
 - Run focused tests when reading is insufficient. Do not re-run the full suite by reflex.
 - "Should work" is not evidence. "No findings" is valid; do not invent.
 
 ## Gate integrity
 
-Any diff that weakens a test, skip, timeout, tolerance, snapshot, CI step, or suppression is a blocker until a human signs off.
+Any of these is a blocker until a human signs off:
+
+- Deleted or skipped tests.
+- Weakened assertion, timeout, or threshold.
+- Regenerated snapshot without reading it.
+- Placeholder, TODO, or stub shipped as behavior.
+- Tautological test (asserts the mock, not the behavior).
+- Suppression pragma, swallowed error, or `--no-verify`.
+- CI step removed, disabled, or made optional.
+- Spec edited to match the code.
+- Unit test presented as end-to-end proof.
+- Environment sniffing that bypasses a check.
 
 ## Verdict
 

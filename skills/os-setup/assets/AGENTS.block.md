@@ -13,7 +13,7 @@ Independent agent workflows sharing artifacts and labels. No runner, queue, or s
 
 ### Labels
 State (issue): `os:triage`, `os:needs-info`, `os:ready`, `os:in-progress`, `os:blocked`, `os:wontfix`, `os:done`.
-Review (PR): `os:needs-review`, `os:in-review`, `os:changes`, `os:ready-human`, `os:blocked`.
+Review (PR): `os:needs-review`, `os:in-review`, `os:changes`, `os:approved`, `os:blocked`.
 Type: `os:spec`, `os:ticket`, `os:bug`, `os:feature`, `os:refactor`, `os:chore`.
 
 ### Modes
@@ -54,5 +54,5 @@ Test: `discover` · Lint: `discover` · Build: `discover`
 
 ### References
 `.openship/ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`, `EVALS.md`.
-<!-- os:version 0.3.0 -->
+<!-- os:version 0.4.0 -->
 <!-- os:end -->

@@ -92,7 +92,7 @@ A comment on the issue. Handoff memo, not a mini-spec.
 
 ### Verification
 - `<command>` → <expected>
-- Runtime: <observation>
+- Surface: `<command>` → <observed>; or `best-effort` + why
 
 ### Open questions
 - none — ready
@@ -144,7 +144,7 @@ Brief: <comment link>
 - R1: <how it is satisfied or tested>
 
 ## Evidence
-<commands + output; before/after; runtime>
+<commands + output; surface run; verification: verified | best-effort | reverted>
 
 ## Scope
 <deliberately excluded>
@@ -156,7 +156,7 @@ Blast radius: low | medium | high
 ## Verification
 - [ ] test
 - [ ] lint / typecheck / build
-- [ ] runtime (if behavior)
+- [ ] surface (if behavior)
 ```
 
 Rules: ≤40 lines; ready PR, not draft; evidence is observed, not predicted. No completion claims without fresh verification evidence.

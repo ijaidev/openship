@@ -25,6 +25,12 @@ Use when a test fails, a build breaks, or behavior is wrong.
 - Run the failing test, then the nearest suite. Do not run everything by reflex.
 - Re-run the original repro at the end. Evidence, not inference.
 
+## Verify
+
+- Drive the real surface once: the CLI command, HTTP call, or UI path the change affects.
+- Record the command and the observed result.
+- Tests alone are `best-effort`; observed behavior is `verified`.
+
 ## Escalate
 
 Stop when: no repro, 3 rejected hypotheses, missing access, or the fix needs a design decision.

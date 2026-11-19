@@ -11,6 +11,7 @@ Reviewer mode. Read-only except a granted merge. Review the head SHA, not the au
 
 - Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
 - Read `.openship/REVIEW.md`, `.openship/ARTIFACTS.md`, `.openship/WATCH.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
+- Form findings from the spec and diff, not the PR narrative. Re-run one claim.
 - Never review your own PR. If you authored it, stop.
 - Claim the head: post `<!-- os:review-claim head=<sha> reviewer=<id> at=<ISO> -->`, replace the PR's `os:needs-review` with `os:in-review`, re-read. An earlier live claim on that head → stop.
 - The issue stays `os:in-progress`; never change it.
@@ -23,7 +24,7 @@ Reviewer mode. Read-only except a granted merge. Review the head SHA, not the au
 1. Pin the head SHA. Read the diff against the base.
 2. **Spec axis**: every `R#` and `S#` → pass, fail, not verifiable. Cite evidence. Bugfix spec: current, expected, and unchanged behavior.
 3. **Quality axis**: correctness, security, tests, scope, operability, gate integrity.
-4. Run focused tests when reading is insufficient. Do not trust the PR's evidence.
+4. Re-run at least one claimed command. For behavior, drive the real surface once. Do not trust the PR's evidence.
 5. Findings: `blocker`, `should`, `nit`. Each needs a concrete failure, spec violation, or exploit path. No invented findings.
 6. Any weakened test, skip, timeout, snapshot, CI step, or suppression is a blocker.
 
@@ -39,7 +40,7 @@ Post one `OS-REVIEW` comment from `ARTIFACTS.md`, including:
 - `CHANGES` — at least one blocker/should with a required fix.
 - `BLOCKED` — cannot verify, missing artifact, or conflicting spec.
 
-Only if the head you reviewed is still the latest: replace the PR's `os:in-review` by verdict — `APPROVE` → `os:ready-human`, `CHANGES` → `os:changes`, `BLOCKED` → `os:blocked`. If the head moved, leave `os:needs-review` and change nothing. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
+Only if the head you reviewed is still the latest: replace the PR's `os:in-review` by verdict — `APPROVE` → `os:approved`, `CHANGES` → `os:changes`, `BLOCKED` → `os:blocked`. If the head moved, restore `os:needs-review` and post the review for the SHA you read. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
 
 ## After
 

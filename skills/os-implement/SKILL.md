@@ -17,7 +17,7 @@ Author mode. One ticket, one branch, one PR. Never merge unless the brief names 
    - Ticket without a brief → small and self-contained: draft the brief and confirm once. Otherwise: spec exists → chain to `/os-tickets`; no spec → stop and ask.
 4. Read spec, ticket, brief, and comments newer than `brief.at`. Quote the `R#` and `S#` you will satisfy; with no spec, quote the ticket's acceptance criteria.
 5. Spec vs ticket/comment conflict → stop and ask. Never pick silently.
-6. Existing branch or PR for this issue → resume it only if you are the writer; otherwise stop and report. Never open a second.
+6. Existing `os/<issue>-*` branch or PR for this issue → resume it only if you are the writer; otherwise stop and report. Never open a second.
 
 ## Autonomy
 
@@ -34,15 +34,15 @@ Read the brief, then `.openship/config.json`, then `deliver`. Precedence: explic
 
 ## Work
 
-1. `git fetch`; create and push `os/<issue>-<slug>` from the default branch unless resuming. A rejected push means another writer owns the issue; stop.
+1. `git fetch`; resume any `os/<issue>-*` branch. Otherwise create and push `os/<issue>-<slug>` from the default branch. A rejected push means another writer owns the issue; stop.
 2. Claim: add `os:in-progress`; remove `os:ready`. The branch is the lock; the label is the index. Keep `os:in-progress` until merge.
 3. Reproduce the bug or write the failing test first. For a feature, test the smallest behavior.
 4. Implement the smallest diff that satisfies every requirement. No drive-by edits. Every changed line should trace directly to the ticket and the spec.
-5. Run the configured test, lint, and build. For behavior, run the runtime check in the brief.
+5. Run test, lint, and build. For behavior, drive the real surface. Classify: `verified` (observed), `best-effort` (tests only; say why), or `reverted`.
 6. Commit in logical units: `<type>(<scope>): <what> (#N)`.
 7. Push and open a ready PR from the template. Include `Issue`, `Spec (read at)`, `Brief`, `Decisions`, `Requirements`, `Evidence`, `Scope`, `Merge danger`.
 8. Label the PR `os:needs-review`; keep the issue `os:in-progress`.
-9. Load `/os-pr-watch as author` unless the user said not to watch.
+9. Load `/os-pr-watch as author` unless `config.watch = manual` or the user said not to watch.
 
 ## Stops
 
@@ -54,7 +54,7 @@ Read the brief, then `.openship/config.json`, then `deliver`. Precedence: explic
 
 ## Rules
 
-- One writer per branch. Do not force-push a shared branch.
+- One writer per issue; any `os/<issue>-*` branch is the same claim. Do not force-push a shared branch.
 - Never weaken a test, skip, timeout, snapshot, CI step, or suppression.
 - Do not fix unrelated findings; file them.
 - Do not merge unless the brief names you merger; do not approve or resolve review threads.
