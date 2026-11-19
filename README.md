@@ -89,6 +89,7 @@ skills/
   os-review/SKILL.md
   os-pr-watch/SKILL.md
 AGENTS.md            # instructions for working on this pack
+EVALS.md             # pack eval protocol and field runs
 ```
 
 ## Update

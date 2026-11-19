@@ -7,6 +7,7 @@ OpenShip is a pack of independent agent workflows for shipping software. This fi
 - `skills/<name>/SKILL.md` — runtime instructions. The product.
 - `skills/os-setup/assets/` — files `os-setup` vendors into a target repo. The single source for templates and references.
 - `README.md` — human-facing install and usage.
+- `EVALS.md` — pack evaluation protocol and field-run results. Not installed.
 
 ## Rules
 

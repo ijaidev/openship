@@ -19,7 +19,7 @@ One install per repo. Idempotent. No runner, scheduler, queue, or issues.
 
 Build the full write plan before changing anything.
 
-1. **References.** Target `.openship/{ARTIFACTS,REVIEW,WATCH,DEBUG,EVALS,README}.md`, `VERSION`.
+1. **References.** Target `.openship/{ARTIFACTS,REVIEW,WATCH,DEBUG}.md`, `VERSION`.
    - Missing → copy from `assets/`.
    - Present and identical → skip.
    - Present and different → keep the local copy unless the user approves the diff.
@@ -49,7 +49,7 @@ Build the full write plan before changing anything.
 ```bash
 SKILL_DIR="<absolute dir of this SKILL.md>"
 mkdir -p .openship
-for f in ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md EVALS.md README.md; do
+for f in ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md; do
   [ -e ".openship/$f" ] || cp "$SKILL_DIR/assets/$f" ".openship/$f"
 done
 cp "$SKILL_DIR/assets/VERSION" .openship/VERSION

@@ -53,6 +53,6 @@ Test: `discover` · Lint: `discover` · Build: `discover`
 - No subagents unless the user asks.
 
 ### References
-`.openship/ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`, `EVALS.md`.
-<!-- os:version 0.4.0 -->
+`.openship/ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`.
+<!-- os:version 0.5.0 -->
 <!-- os:end -->
