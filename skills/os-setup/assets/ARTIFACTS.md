@@ -40,13 +40,16 @@ S2. ...
 - [ ] ...
 ```
 
-Rules: behavioral and testable; no file paths or line numbers; ≤120 lines; split if longer.
+Rules: behavioral and testable; no file paths or line numbers; ≤120 lines; split if longer. `Status` moves draft → ready on confirm; `shipped` only through the post-merge check in `WATCH.md`.
 
 ## Spec (bugfix)
 
 Use when the fix touches 3+ files or changes behavior. Otherwise write a ticket with a repro.
 
 ```markdown
+Status: draft | ready | shipped
+Updated: <ISO-8601>
+
 ## Current behavior (defect)
 WHEN <condition> THEN the system <incorrect behavior>.
 
@@ -78,6 +81,7 @@ A comment on the issue. Handoff memo, not a mini-spec.
 **Ticket:** #N
 **Category:** bug | feature | refactor | chore
 **Autonomy:** advise | build | deliver | ship
+**Merger:** author | reviewer
 
 ### Decisions made
 - <decision> — spec §R2 / comment <link>
@@ -97,7 +101,7 @@ A comment on the issue. Handoff memo, not a mini-spec.
 - ...
 ```
 
-Rules: ≤40 lines; no behavior restatement; every decision has a source; `os:ready` means no open questions. Durability over precision: a stable decision beats a precise guess. No spec: `spec=none`; the ticket is the only artifact.
+Rules: ≤40 lines; no behavior restatement; every decision has a source; `os:ready` means no open questions. Durability over precision: a stable decision beats a precise guess. No spec: `spec=none`; the ticket is the only artifact. Only the user authorizes `ship` or a reviewer merger; never self-grant.
 
 ## Ticket
 

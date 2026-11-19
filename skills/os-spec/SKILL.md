@@ -19,6 +19,7 @@ Produce one spec: the sole source of behavior. No code, no tickets.
 ## Write
 
 - Use the feature or bugfix template from `ARTIFACTS.md`.
+- Set `Status: ready` and `Updated:` to now at creation. `shipped` is set only by the post-merge check.
 - Behavior only. No file paths, line numbers, or implementation steps.
 - Requirements: `R1. WHEN <condition> THE SYSTEM SHALL <behavior>.` One behavior each.
 - Acceptance: `S1. GIVEN … WHEN … THEN …`. At least one per requirement.

@@ -14,3 +14,5 @@ os:bug	D73A4A	Defect
 os:feature	A2EEEF	New behavior
 os:refactor	C5DEF5	No behavior change
 os:chore	FEF2C0	Maintenance
+os:needs-review	1D76DB	PR: latest head awaits review
+os:reviewing	6F42C1	PR: reviewer claimed the latest head

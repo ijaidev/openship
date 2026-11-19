@@ -49,7 +49,7 @@ Any diff that weakens a test, skip, timeout, tolerance, snapshot, CI step, or su
 
 ## Rules
 
-- Never edit, push, resolve threads, or merge.
+- Never edit, push, or resolve threads. Merge only when the brief names you merger, and only the head you approved.
 - No scope expansion; follow-ups go to the issue.
 - Cross-provider review is optional; say when unavailable.
 - Review the code, not the author.

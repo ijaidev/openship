@@ -48,8 +48,8 @@ Each skill stands alone. Invoking a downstream skill builds a missing prerequisi
 - **One behavior source.** The spec issue states behavior. The ticket narrows scope. The brief is a comment that points at the spec and records decisions. A comment that changes behavior edits the spec first. A one-line fix may have no spec; the ticket is then the only artifact.
 - **Evidence before claims.** A command and its observed output, from this session. "Should work" is not evidence.
 - **Right-size.** A typo gets a ticket. New behavior or 3+ files gets a spec.
-- **One writer.** The author owns the branch `os/<issue>-<slug>`. The reviewer is read-only. One author and one reviewer watcher may share a PR; only the author writes.
-- **Merge is a grant.** Default autonomy is `deliver`: open and fix the PR, never merge. `ship` is explicit.
+- **One writer.** The author owns the branch `os/<issue>-<slug>`. The reviewer is read-only except a granted merge. One author and one reviewer watcher may share a PR; only the author writes code.
+- **Merge is a grant.** Default autonomy is `deliver`: open and fix the PR, never merge. `ship` is explicit, per task, and names the merger. The merger closes the spec only when every requirement is covered.
 - **Gate integrity.** Weakening a test, skip, timeout, snapshot, CI step, or suppression is a blocker until a human signs off.
 
 ## Artifacts
@@ -67,7 +67,7 @@ Each skill stands alone. Invoking a downstream skill builds a missing prerequisi
 
 `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:in-review` → `os:changes` → `os:in-review` → `os:ready-human` → `os:done`
 
-`os:blocked` and `os:wontfix` stop the flow until a human acts. Labels are descriptive, not enforced. The branch is the only lock.
+`os:blocked` and `os:wontfix` stop the flow until a human acts. Labels are descriptive, not enforced. The branch locks authorship; `os:reviewing` locks review. PRs add `os:needs-review` and `os:reviewing`.
 
 ## Repo layout
 

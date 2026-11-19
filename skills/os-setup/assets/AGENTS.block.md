@@ -14,13 +14,14 @@ Independent agent workflows sharing artifacts and labels. No runner, queue, or s
 ### Labels
 State: `os:triage`, `os:needs-info`, `os:ready`, `os:in-progress`, `os:in-review`, `os:changes`, `os:ready-human`, `os:blocked`, `os:wontfix`, `os:done`.
 Type: `os:spec`, `os:ticket`, `os:bug`, `os:feature`, `os:refactor`, `os:chore`.
+PR: `os:needs-review` (head awaits review), `os:reviewing` (reviewer claimed).
 
 ### Modes
 - **Facilitator**: writes artifacts; never code.
-- **Author**: writes branch, commits, PR; never reviews; never merges without a `ship` grant.
-- **Reviewer**: read-only; never edits, pushes, resolves threads, or merges.
+- **Author**: writes branch, commits, PR; never reviews; merges only when the brief names it merger.
+- **Reviewer**: no code writes; never edits, pushes, or resolves threads; merges only when the brief names it merger.
 - **Watcher**: loads after a PR or review; role-scoped; stops on merge/close/user stop.
-- Two watchers may share a PR: one author (writer), one reviewer (read-only).
+- Two watchers may share a PR: one author (writer), one reviewer (no code writes).
 - Manual skills run only when the user asks; `os-pr-watch` is the only automatic skill.
 - A manual skill may load as a prerequisite of a skill the user invoked; it never self-starts.
 
@@ -40,10 +41,11 @@ If this block is absent, stop: run `/os-setup`.
 Test: `discover` · Lint: `discover` · Build: `discover`
 
 ### Autonomy
-`advise` analyze · `build` commit · `deliver` PR + fix · `ship` merge on green with a per-task grant. Default: `deliver`.
+`advise` analyze · `build` commit · `deliver` PR + fix · `ship` merge on green, per-task grant naming the merger. Default: `deliver`.
 
 ### Rules
-- One writer per branch: `os/<issue>-<slug>`.
+- One writer per branch: `os/<issue>-<slug>`. Push it before work; a rejected push means another writer owns the issue.
+- Claims: the branch locks authorship, `os:reviewing` locks review. Labels index; markers and SHAs are truth.
 - Evidence before claims: command + observed output.
 - Right-size: typo → ticket; behavior or 3+ files → spec.
 - Never weaken a gate (test, skip, timeout, snapshot, CI, suppression) without human sign-off.

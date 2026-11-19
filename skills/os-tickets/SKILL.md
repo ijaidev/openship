@@ -22,7 +22,7 @@ Turn one spec into 3–7 vertical tickets. Each is one author, one context windo
 - **Prefactor** before the feature that needs it.
 - **Wide refactor**: expand → migrate → contract, one ticket per step.
 - Dependencies form a DAG. No cycles. Every `Blocked by` ticket is created in this batch or already open.
-- Only the frontier (no open blockers) gets `os:ready`. Do not label dependency-waiting tickets `os:blocked`; that label is for human decisions.
+- Only the frontier (no open blockers) gets `os:ready`. Do not label dependency-waiting tickets `os:blocked`; that label is for human decisions. The post-merge check in `WATCH.md` promotes the next frontier.
 - More than 7 tickets means split the spec. Fewer is fine.
 
 ## Brief
@@ -30,6 +30,7 @@ Turn one spec into 3–7 vertical tickets. Each is one author, one context windo
 One brief per ticket, posted as a comment after the issue exists. Use the Brief template:
 
 - `<!-- os:brief spec=#N|none at=<ISO-8601> -->`
+- `**Autonomy:**` defaults to `deliver`; set `ship` only on the user's explicit words. `**Merger:**` defaults to `author`.
 - Decisions with sources, hazards, verification, out of scope.
 - ≤40 lines. Never restate behavior.
 - Any open question means the ticket is not `os:ready`.
@@ -66,3 +67,4 @@ Print the DAG and the frontier. `Start: /os-implement #<frontier>.`
 - Do not write code or open PRs.
 - A ticket narrows the spec: scope, acceptance, verification. It never restates behavior; the author reads the spec for behavior.
 - Preserve the spec's requirement IDs in acceptance criteria.
+- Only the user authorizes `ship` or a reviewer merger; never self-grant.

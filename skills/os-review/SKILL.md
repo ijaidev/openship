@@ -5,13 +5,14 @@ description: "Manual. Review a PR against its spec with evidence and a machine-r
 
 # Review
 
-Reviewer mode. Read-only. Review the head SHA, not the author's report.
+Reviewer mode. Read-only except a granted merge. Review the head SHA, not the author's report.
 
 ## Preflight
 
 - Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
-- Read `.openship/REVIEW.md`, `.openship/ARTIFACTS.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
+- Read `.openship/REVIEW.md`, `.openship/ARTIFACTS.md`, `.openship/WATCH.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
 - Never review your own PR. If you authored it, stop.
+- Claim the head: post `<!-- os:review-claim head=<sha> reviewer=<id> at=<ISO> -->`, set `os:reviewing`, re-read. An earlier live claim on that head → stop.
 - Fetch the spec, ticket, brief, and comments newer than `brief.at`.
 - Missing links → search linked issues and commits. Still missing → quality-only review; state `Spec: none`.
 - Diff > 400 changed lines or > 10 files, not mechanical → ask to split before line-by-line review. Security or data migration may proceed.
@@ -37,11 +38,13 @@ Post one `OS-REVIEW` comment from `ARTIFACTS.md`, including:
 - `CHANGES` — at least one blocker/should with a required fix.
 - `BLOCKED` — cannot verify, missing artifact, or conflicting spec.
 
-Replace the issue's state label by verdict: `APPROVE` → `os:ready-human`; `CHANGES` → `os:changes`; `BLOCKED` → `os:blocked`. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
+Only if the head you reviewed is still the latest: apply `APPROVE` → `os:ready-human`, `CHANGES` → `os:changes`, `BLOCKED` → `os:blocked`, and clear `os:needs-review` and `os:reviewing`. If the head moved, keep `os:needs-review` and leave issue state unchanged. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
 
 ## After
 
-- Load `/os-pr-watch` as reviewer unless the user said not to watch.
-- Never edit, push, resolve threads, or merge.
+- If the brief names you merger and the verdict is `APPROVE`, run the merge gate now.
+- Load `/os-pr-watch` as reviewer unless merged or the user said not to watch.
+- Never edit, push, or resolve threads. Merge only the head you approved.
+- On merge, run the post-merge order in `WATCH.md`.
 - Re-review only new heads and open IDs.
 - Nits never block. No scope expansion; follow-ups go to the issue.

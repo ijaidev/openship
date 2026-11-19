@@ -28,7 +28,9 @@ One behavior source. A comment that changes behavior edits the spec first. A one
 
 `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:in-review` → `os:changes` → `os:in-review` → `os:ready-human` → `os:done`
 
-`os:blocked` and `os:wontfix` stop the flow until a human acts. Labels are descriptive, not enforced. The branch is the only lock.
+`os:blocked` and `os:wontfix` stop the flow until a human acts. Labels are descriptive, not enforced. The branch locks authorship; `os:reviewing` locks review.
+
+PRs add `os:needs-review` and `os:reviewing`; these sit beside issue state, not instead of it.
 
 ## Autonomy
 
@@ -37,9 +39,9 @@ One behavior source. A comment that changes behavior edits the spec first. A one
 | `advise` | Analyze only |
 | `build` | Branch + commits |
 | `deliver` | Push, open PR, fix findings |
-| `ship` | Merge when the gate is green |
+| `ship` | Merge when the gate is green; the brief names the merger |
 
-Default `deliver`. Merge is a grant, not a default.
+Default `deliver`. Merge is a per-task grant, not a default. The merger runs the post-merge order: ticket done, frontier promoted, spec closed only when every `R#` is covered.
 
 ## Files
 
