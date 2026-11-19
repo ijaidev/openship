@@ -48,4 +48,4 @@ Open: none
 
 Then: `Next: /os-spec.`
 
-Offer `docs/intent/<slug>.md` only if the user wants a durable copy. Do not create it, a spec, or an issue from this skill.
+Write `docs/intent/<slug>.md` only if the user asks for a durable copy. Otherwise stop here. Do not create a spec or an issue from this skill.

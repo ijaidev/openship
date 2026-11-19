@@ -12,7 +12,7 @@ Produce one spec: the sole source of behavior. No code, no tickets.
 - Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
 - Read `.openship/ARTIFACTS.md` and `.openship/config.json`.
 - If `.openship/` is missing, stop: `Run /os-setup first.`
-- Need a clear problem and outcome. If fuzzy, load `/os-grill` (one hop), run to its stop, then resume. Announce: `No clear outcome — grilling first.` When loaded as a prerequisite, do not chain to `/os-grill`; ask the user instead.
+- Need a clear problem and outcome. If fuzzy and this is not already the second hop, load `/os-grill` (one more hop), run to its stop, then resume. If this is the second hop, stop and ask for `/os-grill`. Announce: `No clear outcome — grilling first.`
 - Right-size. A typo, dependency bump, docs fix, or one-file mechanical change does not get a spec. Say so and route to `/os-triage`.
 - Read the code, tests, and docs the behavior touches. Ground every claim.
 

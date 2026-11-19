@@ -118,7 +118,7 @@ Rules: ≤40 lines; no behavior restatement; every decision has a source; `os:re
 <interfaces, decisions, constraints>
 ```
 
-Rules: one context window; demoable; prefactor first; >7 tickets means split the spec.
+Rules: one context window; demoable; prefactor first; >7 tickets means split the spec. The ticket narrows the spec; when a spec exists, the author reads it for behavior.
 
 ## PR
 

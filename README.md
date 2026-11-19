@@ -84,7 +84,6 @@ skills/
   os-review/SKILL.md
   os-pr-watch/SKILL.md
 AGENTS.md            # instructions for working on this pack
-docs/                # research and design rationale
 ```
 
 ## Update

@@ -21,23 +21,23 @@ Author mode. One ticket, one branch, one PR. Never merge without a `ship` grant.
 
 ## Autonomy
 
-Read the brief, then `.openship/config.json`, then `deliver`.
+Read the brief, then `.openship/config.json`, then `deliver`. Precedence: explicit user instruction > brief > config. A merge still needs a per-task `ship` grant.
 
 | Level | May |
 |---|---|
 | `advise` | Analyze only |
 | `build` | Branch + commits |
 | `deliver` | Push, open PR, fix findings |
-| `ship` | Merge when the gate in `WATCH.md` is green |
+| `ship` | Merge when the gate in `WATCH.md` is green and the grant is per task |
 
 `advise` stops before Work. `build` stops after commits: no push, no PR.
 
 ## Work
 
 1. `git fetch`; branch `os/<issue>-<slug>` from the default branch.
-2. Claim: `gh issue edit N --add-label os:in-progress`.
+2. Claim: add `os:in-progress`; remove `os:ready` and `os:changes` if present.
 3. Reproduce the bug or write the failing test first. For a feature, test the smallest behavior.
-4. Implement the smallest diff that satisfies every requirement. No drive-by edits. Every changed line should trace directly to the user's request.
+4. Implement the smallest diff that satisfies every requirement. No drive-by edits. Every changed line should trace directly to the ticket and the spec.
 5. Run the configured test, lint, and build. For behavior, run the runtime check in the brief.
 6. Commit in logical units: `<type>(<scope>): <what> (#N)`.
 7. Push and open a ready PR from the template. Include `Issue`, `Spec (read at)`, `Brief`, `Decisions`, `Requirements`, `Evidence`, `Scope`, `Merge danger`.

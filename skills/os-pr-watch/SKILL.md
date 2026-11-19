@@ -17,21 +17,24 @@ One role per PR. The author is the only writer; the reviewer is read-only.
    - Ambiguous → ask once.
 4. Announce: `Watching PR #N as <role> until merged, closed, or stopped.`
 5. Find your cursor by marker: `<!-- os:watch role=<role> ... -->`. Create it if absent.
-6. If another **author** watcher is active, stop and report. One author and one reviewer are fine.
+6. If the user says another author watcher is running, stop and report. A cursor alone is not proof of an active watcher. One author and one reviewer are fine.
 
 ## Each cycle
 
 1. Fetch events newer than the cursor. Ignore your own actions and processed keys.
 2. Act once per event, in this order:
-   - **Conflicts**: report; rebase only if safe; never force-push a shared branch.
-   - **Review**: answer every finding ID — `fixed` with evidence, or `declined` with a reason. Push, then post `OS-FIX`.
-   - **CI**: fix failures caused by the diff. One rerun for a flake. Unrelated failure → report.
+   - **Conflicts**: the author reports and rebases only if safe; the reviewer reports only. Never force-push a shared branch.
+   - **Author, new review**: answer every finding ID — `fixed` with evidence, or `declined` with a reason. Push, then post `OS-FIX`. Set `os:in-review`; clear `os:changes`.
+   - **Reviewer, new head**: re-review the delta and open IDs; post `OS-REVIEW` for that head. Never edit, push, or resolve threads.
+   - **CI**: the author fixes failures caused by the diff; one rerun for a flake. The reviewer reports. Unrelated failure → report.
 3. Update the cursor comment in place and set the state label.
 4. Quiet PR → do nothing. Quiet is not a stop. Do not post "still watching".
 
 ## Merge gate
 
-Author only, and only with a `ship` grant: brief autonomy `ship`, config autonomy `ship`, or an explicit user instruction in this session. All must hold:
+Author only. The `ship` grant must be per task: brief autonomy `ship` or an explicit user instruction in this session. A config default of `ship` is not a merge grant.
+
+All must hold:
 
 - required checks green on the latest head;
 - reviewer `APPROVE` on that head;
@@ -40,17 +43,19 @@ Author only, and only with a `ship` grant: brief autonomy `ship`, config autonom
 - mergeable and current;
 - no gate weakening.
 
-Then use the repo's merge method. Never `--admin`; never merge `BEHIND` or `DIRTY`. Otherwise report exactly what is missing.
+If green with a grant: use the repo's merge method. Never `--admin`; never merge `BEHIND` or `DIRTY`.
+If green without a grant: label `os:ready-human`, comment `Gate green; human merge required.`, stop.
+If not green: report exactly what is missing.
 
 ## Stop
 
-Merged, closed, user says stop, 3 review rounds, 3 fix attempts on one failure, or a human decision needed.
+Merged, closed, user says stop, 3 review rounds, 3 fix attempts on one failure, a security-sensitive or irreversible change, a gate weakening, or a human decision needed.
 
-On merge: label `os:done`, close the issue as completed, delete the branch if the repo does. On stop without merge: say what remains and who must act.
+On merge: replace the issue's state label with `os:done`, close the issue as completed, delete the branch if the repo does. On stop without merge: say what remains and who must act.
 
 ## Limits
 
 - Use the harness's native watch if it has one. Otherwise poll once per turn and say: `Watching only while this session is active; re-invoke /os-pr-watch #N to continue.`
-- No `sleep` loops, no `gh --watch`, no subagents.
+- At most one event per cycle; honor a ≥60s cooldown when the harness supports it. No `sleep` loops, no `gh --watch`, no subagents.
 - GitHub GraphQL is separate from REST; fall back on rate-limit exhaustion.
 - Never claim to watch after the process ends. Leave the cursor.

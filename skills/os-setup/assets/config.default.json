@@ -5,7 +5,6 @@
   "watch": "auto",
   "specHome": "issue",
   "forge": "github",
-  "merge": "auto",
   "commands": {
     "test": null,
     "lint": null,

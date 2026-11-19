@@ -10,7 +10,7 @@ Reviewer mode. Read-only. Review the head SHA, not the author's report.
 ## Preflight
 
 - Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
-- Read `.openship/REVIEW.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
+- Read `.openship/REVIEW.md`, `.openship/ARTIFACTS.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
 - Never review your own PR. If you authored it, stop.
 - Fetch the spec, ticket, brief, and comments newer than `brief.at`.
 - Missing links → search linked issues and commits. Still missing → quality-only review; state `Spec: none`.
@@ -37,7 +37,7 @@ Post one `OS-REVIEW` comment from `ARTIFACTS.md`, including:
 - `CHANGES` — at least one blocker/should with a required fix.
 - `BLOCKED` — cannot verify, missing artifact, or conflicting spec.
 
-Label `os:changes`, `os:ready-human`, or `os:blocked`. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
+Replace the issue's state label by verdict: `APPROVE` → `os:ready-human`; `CHANGES` → `os:changes`; `BLOCKED` → `os:blocked`. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
 
 ## After
 

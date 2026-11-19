@@ -5,7 +5,7 @@ description: "Manual. Classify an incoming issue and route it: needs info, dupli
 
 # Triage
 
-One issue in, one route out. Read-only except labels and comments.
+One issue in, one route out. Read-only except labels, comments, and a reasoned close for duplicate or wontfix.
 
 ## Preflight
 

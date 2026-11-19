@@ -11,7 +11,7 @@ Turn one spec into 3–7 vertical tickets. Each is one author, one context windo
 
 - Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
 - Read the spec issue, its comments, `.openship/ARTIFACTS.md`, and `config.json`.
-- Missing spec → chain to `/os-spec` (one hop). If the spec is fuzzy, it asks for `/os-grill`; never exceed the two-hop cap.
+- Missing spec → chain to `/os-spec` (one more hop). If the spec is fuzzy and the budget allows, `/os-spec` chains to `/os-grill` (the second hop). Announce each hop; stop at two.
 - Spec has open behavior questions → stop; resolve them in the spec first.
 - Spec touches 3+ independent outcomes → split the spec first.
 
@@ -64,6 +64,5 @@ Print the DAG and the frontier. `Start: /os-implement #<frontier>.`
 ## Rules
 
 - Do not write code or open PRs.
-- A ticket narrows the spec; it never restates behavior.
-- The ticket is the spec for the author: scope, acceptance, verification.
+- A ticket narrows the spec: scope, acceptance, verification. It never restates behavior; the author reads the spec for behavior.
 - Preserve the spec's requirement IDs in acceptance criteria.
