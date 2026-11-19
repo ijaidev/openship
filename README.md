@@ -1,0 +1,101 @@
+# OpenShip
+
+**Agent workflows that ship.** Independent skills for the full loop — grill, spec, tickets, implement, review, watch — sharing artifacts and labels, not a runtime.
+
+No orchestrator. No queue. No scheduler. You own the trigger.
+
+## Install
+
+One command, from the repo you want to change:
+
+```bash
+npx skills add ijaidev/openship --skill '*' -a opencode -y
+```
+
+Use `-a claude-code`, `-a codex`, or another supported agent. The CLI writes `skills-lock.json`; commit it so the team shares the version. If your harness does not map skill names to slash commands, ask for the skill by name.
+
+## Setup
+
+One command, once per repo:
+
+```text
+/os-setup
+```
+
+`/os-setup` is idempotent. It writes the `## OpenShip` block into `AGENTS.md`, vendors the references into `.openship/`, detects test/lint/build commands, creates labels, and prints the next command. It never creates issues, workflows, or a runner.
+
+## The loop
+
+```text
+grill → spec → tickets → implement → review → watch → merge
+```
+
+| Skill | Type | Use when |
+|---|---|---|
+| `/os-setup` | manual | Install or refresh the pack in a repo |
+| `/os-grill` | manual | The idea is fuzzy; interrogate it before writing anything |
+| `/os-spec` | manual | Turn a clear intent into a behavior spec issue |
+| `/os-tickets` | manual | Slice a spec into tracer tickets with briefs |
+| `/os-triage` | manual | Classify an incoming issue and route it |
+| `/os-implement` | manual | Build a ready ticket, verify, open a PR |
+| `/os-review` | manual | Review a PR against its spec |
+| `/os-pr-watch` | automatic | Watch a PR after opening or reviewing it |
+
+Each skill stands alone. Invoking a downstream skill builds a missing prerequisite on demand — at most two hops — and never skips the producer's checkpoint.
+
+## The rules that matter
+
+- **One behavior source.** The spec issue states behavior. The ticket narrows scope. The brief is a comment that points at the spec and records decisions. A comment that changes behavior edits the spec first. A one-line fix may have no spec; the ticket is then the only artifact.
+- **Evidence before claims.** A command and its observed output, from this session. "Should work" is not evidence.
+- **Right-size.** A typo gets a ticket. New behavior or 3+ files gets a spec.
+- **One writer.** The author owns the branch `os/<issue>-<slug>`. The reviewer is read-only. One author and one reviewer watcher may share a PR; only the author writes.
+- **Merge is a grant.** Default autonomy is `deliver`: open and fix the PR, never merge. `ship` is explicit.
+- **Gate integrity.** Weakening a test, skip, timeout, snapshot, CI step, or suppression is a blocker until a human signs off.
+
+## Artifacts
+
+| Artifact | Home |
+|---|---|
+| Spec | Issue labeled `os:spec` — sole source of behavior |
+| Ticket | Issue labeled `os:ticket` — scope + acceptance |
+| Brief | Issue comment `## Agent Brief` — handoff memo |
+| PR | `Issue: #N`, `Spec: #N (read at <ISO>)`, `Brief: <link>` |
+| Review | PR comment `OS-REVIEW` with head SHA + verdict |
+| Fix | PR comment `OS-FIX` with finding IDs + evidence |
+
+## Status vocabulary
+
+`os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:in-review` → `os:changes` → `os:in-review` → `os:ready-human` → `os:done`
+
+`os:blocked` and `os:wontfix` stop the flow until a human acts. Labels are descriptive, not enforced. The branch is the only lock.
+
+## Repo layout
+
+```text
+skills/
+  os-setup/
+    SKILL.md
+    assets/          # contract, templates, references, labels, version
+  os-grill/SKILL.md
+  os-spec/SKILL.md
+  os-tickets/SKILL.md
+  os-triage/SKILL.md
+  os-implement/SKILL.md
+  os-review/SKILL.md
+  os-pr-watch/SKILL.md
+AGENTS.md            # instructions for working on this pack
+docs/                # research and design rationale
+```
+
+## Update
+
+```bash
+npx skills update
+/os-setup
+```
+
+`/os-setup` refreshes the vendored references and the contract block. It never overwrites a locally modified reference without a diff and a yes. The `VERSION` stamp makes a stale install visible.
+
+## License
+
+MIT.

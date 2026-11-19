@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "labelPrefix": "os",
+  "autonomy": "deliver",
+  "watch": "auto",
+  "specHome": "issue",
+  "forge": "github",
+  "merge": "auto",
+  "commands": {
+    "test": null,
+    "lint": null,
+    "build": null
+  }
+}
