@@ -45,7 +45,7 @@ Only if the head you reviewed is still the latest: replace the PR's `os:in-revie
 
 - Post `OS-REVIEW` on every verdict, including `APPROVE` with zero findings. Never approve silently.
 - If the brief names you merger and the verdict is `APPROVE`, run the merge gate now.
-- Post the verdict and stop. Do not watch; a new head is a new review. Load `/os-pr-watch` only if the user asks, or if you are the named merger with a `ship` grant and checks are still running.
+- Post the verdict and stop; a new head is a new review. To keep watching, load `/os-pr-watch as reviewer` — user request, or named merger waiting on checks.
 - Never edit, push, or resolve threads. Merge only the head you approved.
 - On merge, run the post-merge order in `WATCH.md`.
 - Re-review only new heads and open IDs.

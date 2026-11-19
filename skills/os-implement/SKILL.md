@@ -42,7 +42,7 @@ Read the brief, then `.openship/config.json`, then `deliver`. Precedence: explic
 6. Commit in logical units: `<type>(<scope>): <what> (#N)`.
 7. Push and open a ready PR from the template. Include `Issue`, `Spec (read at)`, `Brief`, `Decisions`, `Requirements`, `Evidence`, `Scope`, `Merge danger`.
 8. Label the PR `os:needs-review`; keep the issue `os:in-progress`.
-9. Load `/os-pr-watch` as author unless the user said not to watch.
+9. Load `/os-pr-watch as author` unless the user said not to watch.
 
 ## Stops
 

@@ -65,7 +65,7 @@ The reviewer posts a verdict and stops. The author watches through `os:ready-hum
 | `/os-triage` | yes | Classify and route an issue |
 | `/os-implement` | yes | Build a ticket, verify, open a PR |
 | `/os-review` | yes | Review a PR against its spec |
-| `/os-pr-watch` | auto | Watch a PR as author; reviewer only on request |
+| `/os-pr-watch` | auto | Watch a PR; role from the caller |
 
 ## Update
 

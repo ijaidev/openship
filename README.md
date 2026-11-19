@@ -39,7 +39,7 @@ grill → spec → tickets → implement → review → watch → merge
 | `/os-triage` | manual | Classify an incoming issue and route it |
 | `/os-implement` | manual | Build a ready ticket, verify, open a PR |
 | `/os-review` | manual | Review a PR against its spec |
-| `/os-pr-watch` | automatic | Watch a PR after opening it |
+| `/os-pr-watch` | automatic | Watch a PR; role from the caller |
 
 Each skill stands alone. Invoking a downstream skill builds a missing prerequisite on demand — at most two hops — and never skips the producer's checkpoint.
 

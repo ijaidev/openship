@@ -5,7 +5,7 @@
 - **author** — only writer; fixes or declines findings, pushes, merges when the grant names it; watches until merged or closed.
 - **reviewer** — no code writes except a granted merge; reviews one head, posts a verdict, stops. The named reviewer-merger waits for pending checks.
 
-One watcher per role per PR. Role is set when the skill loads; never guess.
+One watcher per role per PR. The caller sets the role: `as author` or `as reviewer`. Never guess.
 
 ## Labels
 
@@ -14,6 +14,17 @@ Issue states: `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` 
 PR review states: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:ready-human`. `os:blocked` when a human must decide.
 
 The issue stays `os:in-progress` from claim to merge. Review state lives on the PR.
+
+## Label writes
+
+Use REST. `gh pr edit` and `gh issue edit` fetch Projects-classic data and fail.
+
+```bash
+gh api --method POST repos/{owner}/{repo}/issues/<n>/labels -f 'labels[]=os:ready'
+gh api --method DELETE repos/{owner}/{repo}/issues/<n>/labels/os:ready --silent
+```
+
+PRs use the same issues endpoint.
 
 ## Claims
 
@@ -74,7 +85,7 @@ The merger, in order:
 
 1. Replace the ticket's state label with `os:done`; close it as completed.
 2. Promote the frontier: open `os:ticket` children of the spec with a brief, all blockers closed, and no state label get `os:ready`.
-3. Close the spec only when every `R#` (or bugfix requirement) maps to a merged PR's `Requirements` section and every child ticket is closed. Set `Status: shipped`, bump `Updated:`, close it. If every child is closed but an `R#` is uncovered, leave it open and comment the gap.
+3. Close the spec only when every `R#` (or bugfix requirement) maps to a merged PR's `Requirements` section and every child ticket is closed. Set `Status: shipped`, bump `Updated:`, close it. If every child is closed but an `R#` is uncovered, leave it open and comment the gap. Do not comment while any child is open.
 4. Delete the branch if the repo does.
 
 Never close a spec with an open child or an uncovered `R#`.

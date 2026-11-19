@@ -20,7 +20,7 @@ Type: `os:spec`, `os:ticket`, `os:bug`, `os:feature`, `os:refactor`, `os:chore`.
 - **Facilitator**: writes artifacts; never code.
 - **Author**: writes branch, commits, PR; never reviews; merges only when the brief names it merger.
 - **Reviewer**: no code writes; never edits, pushes, or resolves threads; reviews one head, comments the verdict, stops; merges only when the brief names it merger.
-- **Watcher**: loads after a PR; the author watches until merged or closed; the reviewer does not persist.
+- **Watcher**: loads after a PR with a role from the caller; the author watches until merged or closed; the reviewer does not persist.
 - Manual skills run only when the user asks; `os-pr-watch` is the only automatic skill.
 - A manual skill may load as a prerequisite of a skill the user invoked; it never self-starts.
 
@@ -45,6 +45,7 @@ Test: `discover` · Lint: `discover` · Build: `discover`
 ### Rules
 - One writer per branch: `os/<issue>-<slug>`. Push it before work; a rejected push means another writer owns the issue.
 - Claims: the branch locks authorship, PR `os:in-review` locks review. Labels index; markers and SHAs are truth.
+- Labels: `gh api` REST; `gh pr edit` and `gh issue edit` fail on Projects-classic data.
 - Evidence before claims: command + observed output.
 - Right-size: typo → ticket; behavior or 3+ files → spec.
 - Never weaken a gate (test, skip, timeout, snapshot, CI, suppression) without human sign-off.
@@ -53,5 +54,5 @@ Test: `discover` · Lint: `discover` · Build: `discover`
 
 ### References
 `.openship/ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`, `EVALS.md`.
-<!-- os:version 0.2.0 -->
+<!-- os:version 0.3.0 -->
 <!-- os:end -->
