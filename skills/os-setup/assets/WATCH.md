@@ -2,26 +2,24 @@
 
 ## Roles
 
-- **author** — only writer; fixes findings, pushes, merges when the grant names it.
-- **reviewer** — read-only except a granted merge; re-reviews new heads.
+- **author** — only writer; fixes or declines findings, pushes, merges when the grant names it; watches until merged or closed.
+- **reviewer** — no code writes except a granted merge; reviews one head, posts a verdict, stops. The named reviewer-merger waits for pending checks.
 
 One watcher per role per PR. Role is set when the skill loads; never guess.
 
 ## Labels
 
-Issues use these state labels:
+Issue states: `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:done`. `os:blocked` and `os:wontfix` are terminal until a human changes them.
 
-`os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:in-review` → `os:changes` → `os:in-review` → `os:ready-human` → `os:done`.
+PR review states: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:ready-human`. `os:blocked` when a human must decide.
 
-`os:blocked` and `os:wontfix` are terminal until a human changes them.
-
-PRs carry two operational labels, separate from issue state: `os:needs-review` (latest head awaits review) and `os:reviewing` (a reviewer claimed it). `os:in-review` on the issue still means "PR open".
+The issue stays `os:in-progress` from claim to merge. Review state lives on the PR.
 
 ## Claims
 
-- Author: push `os/<issue>-<slug>` before work. A rejected push means another writer owns it; stop. Set `os:in-progress` only after the push. A branch with no PR is still a claim.
-- Reviewer: take a head with `os:needs-review` (or an explicit user request) and no live `os:reviewing`. Post the claim marker, re-read; an earlier claim for the same head wins. Then set `os:reviewing`, review that head, post `OS-REVIEW`. Clear both labels only if the reviewed head is still latest; if it moved, keep `os:needs-review`.
-- Stale: `os:reviewing` with no claim activity for 30 minutes and no verdict on that head may be taken over. Delete a claim branch only when it has no PR and no commit newer than the claim.
+- Author: push `os/<issue>-<slug>` before work. A rejected push means another writer owns it; stop. Set `os:in-progress` only after the push. Keep it until merge.
+- Reviewer: take a head with `os:needs-review` (or an explicit user request) and no live `os:in-review`. Post the claim marker, re-read; an earlier claim for the same head wins. Then replace `os:needs-review` with `os:in-review`, review that head, post `OS-REVIEW`. Clear the claim only if the head is still latest.
+- Stale: `os:in-review` with no claim activity for 30 minutes and no verdict on that head may be taken over. Delete a claim branch only when it has no PR and no commit newer than the claim.
 - Labels are indexes; the branch ref and the `head=<sha>` markers are truth.
 
 ## Markers
@@ -45,14 +43,14 @@ PRs carry two operational labels, separate from issue state: `os:needs-review` (
 
 1. Read your cursor. Fetch events newer than it.
 2. Ignore your own actions and processed keys.
-3. Act once per event by role: the author fixes or declines and pushes; the reviewer re-reviews new heads and posts a verdict. Never re-act on the same key in a session.
+3. Act once per event by role: the author fixes or declines and pushes; the reviewer reviews the new head, posts a verdict, and stops. Never re-act on the same key in a session.
 4. Update the cursor comment.
 5. Quiet PR → do nothing, keep watching. Not a stop.
 
 ## Event order
 
 1. **Conflicts** — the author reports and rebases only if safe; the reviewer reports only; never force-push a shared branch.
-2. **Review threads** — the author fixes or declines each ID; the reviewer verifies the response.
+2. **Review threads** — the author checks each finding against the spec, then fixes or declines with evidence. Never silently complies. The reviewer verifies the response.
 3. **CI** — the author fixes only the diff's failures; flake earns one rerun; unrelated → report. The reviewer reports.
 
 ## Merge gate
@@ -67,7 +65,7 @@ The `ship` grant is per task and names the merger: `author` (default) or `review
 - No gate weakening.
 
 Green with a grant: use the repo's merge method; never `--admin`; never merge `BEHIND` or `DIRTY`.
-Green without a grant: label `os:ready-human` and stop. After a human merge, run the post-merge order.
+Green without a grant: label the PR `os:ready-human`, comment once, keep watching.
 Not green: report what is missing.
 
 ## Post-merge
@@ -76,14 +74,14 @@ The merger, in order:
 
 1. Replace the ticket's state label with `os:done`; close it as completed.
 2. Promote the frontier: open `os:ticket` children of the spec with a brief, all blockers closed, and no state label get `os:ready`.
-3. Close the spec only when every `R#` (or bugfix requirement) maps to a merged PR's `Requirements` section and every child ticket is closed. Set `Status: shipped`, bump `Updated:`, close it. Otherwise leave it open and comment what is missing.
+3. Close the spec only when every `R#` (or bugfix requirement) maps to a merged PR's `Requirements` section and every child ticket is closed. Set `Status: shipped`, bump `Updated:`, close it. If every child is closed but an `R#` is uncovered, leave it open and comment the gap.
 4. Delete the branch if the repo does.
 
 Never close a spec with an open child or an uncovered `R#`.
 
 ## Stop
 
-Merged, closed, user says stop, 3 review rounds, 3 fix attempts on one failure, a security-sensitive or irreversible change, a gate weakening, or a human decision needed.
+Merged, closed, user says stop, 3 review rounds, 3 fix attempts on one failure, a security-sensitive or irreversible change, a gate weakening, or `os:blocked`. The reviewer stops after a verdict unless it is the named merger waiting on checks; the author watches through `os:ready-human`.
 
 ## Limits
 

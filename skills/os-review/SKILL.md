@@ -12,7 +12,8 @@ Reviewer mode. Read-only except a granted merge. Review the head SHA, not the au
 - Read the `## OpenShip` block in `AGENTS.md`; absent → stop: `/os-setup` first.
 - Read `.openship/REVIEW.md`, `.openship/ARTIFACTS.md`, `.openship/WATCH.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
 - Never review your own PR. If you authored it, stop.
-- Claim the head: post `<!-- os:review-claim head=<sha> reviewer=<id> at=<ISO> -->`, set `os:reviewing`, re-read. An earlier live claim on that head → stop.
+- Claim the head: post `<!-- os:review-claim head=<sha> reviewer=<id> at=<ISO> -->`, replace the PR's `os:needs-review` with `os:in-review`, re-read. An earlier live claim on that head → stop.
+- The issue stays `os:in-progress`; never change it.
 - Fetch the spec, ticket, brief, and comments newer than `brief.at`.
 - Missing links → search linked issues and commits. Still missing → quality-only review; state `Spec: none`.
 - Diff > 400 changed lines or > 10 files, not mechanical → ask to split before line-by-line review. Security or data migration may proceed.
@@ -38,13 +39,15 @@ Post one `OS-REVIEW` comment from `ARTIFACTS.md`, including:
 - `CHANGES` — at least one blocker/should with a required fix.
 - `BLOCKED` — cannot verify, missing artifact, or conflicting spec.
 
-Only if the head you reviewed is still the latest: apply `APPROVE` → `os:ready-human`, `CHANGES` → `os:changes`, `BLOCKED` → `os:blocked`, and clear `os:needs-review` and `os:reviewing`. If the head moved, keep `os:needs-review` and leave issue state unchanged. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
+Only if the head you reviewed is still the latest: replace the PR's `os:in-review` by verdict — `APPROVE` → `os:ready-human`, `CHANGES` → `os:changes`, `BLOCKED` → `os:blocked`. If the head moved, leave `os:needs-review` and change nothing. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
 
 ## After
 
+- Post `OS-REVIEW` on every verdict, including `APPROVE` with zero findings. Never approve silently.
 - If the brief names you merger and the verdict is `APPROVE`, run the merge gate now.
-- Load `/os-pr-watch` as reviewer unless merged or the user said not to watch.
+- Post the verdict and stop. Do not watch; a new head is a new review. Load `/os-pr-watch` only if the user asks, or if you are the named merger with a `ship` grant and checks are still running.
 - Never edit, push, or resolve threads. Merge only the head you approved.
 - On merge, run the post-merge order in `WATCH.md`.
 - Re-review only new heads and open IDs.
+- A declined finding with evidence is a valid response; escalate only if the spec requires it.
 - Nits never block. No scope expansion; follow-ups go to the issue.

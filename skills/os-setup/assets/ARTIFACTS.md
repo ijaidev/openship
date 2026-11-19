@@ -202,4 +202,4 @@ Review: <review comment link>
 | F2 | declined | <reason> |
 ```
 
-No push without a fresh verification run.
+Rules: `declined` needs evidence, not preference. No push without a fresh verification run.

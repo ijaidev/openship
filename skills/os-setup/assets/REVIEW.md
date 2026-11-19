@@ -42,14 +42,17 @@ Any diff that weakens a test, skip, timeout, tolerance, snapshot, CI step, or su
 ## Loop
 
 - Max 3 rounds. Stop when a round returns only nits.
+- Review one head, post the verdict, stop. A new head is a new review.
 - Re-review the delta and open IDs, not the whole PR.
-- Author answers every ID: `fixed` or `declined` + reason.
+- The author checks each finding against the spec: `fixed` or `declined` + evidence.
 - A declined blocker is escalated, not ignored.
 - After 3 rounds without convergence: `os:blocked`, stop.
 
 ## Rules
 
 - Never edit, push, or resolve threads. Merge only when the brief names you merger, and only the head you approved.
+- Post every verdict as an `OS-REVIEW` comment; approving silently is a defect.
+- Findings are claims; the author may decline with evidence.
 - No scope expansion; follow-ups go to the issue.
 - Cross-provider review is optional; say when unavailable.
 - Review the code, not the author.

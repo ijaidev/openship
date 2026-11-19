@@ -12,21 +12,20 @@ Independent agent workflows sharing artifacts and labels. No runner, queue, or s
 - Review: `OS-REVIEW` comment with head SHA + verdict.
 
 ### Labels
-State: `os:triage`, `os:needs-info`, `os:ready`, `os:in-progress`, `os:in-review`, `os:changes`, `os:ready-human`, `os:blocked`, `os:wontfix`, `os:done`.
+State (issue): `os:triage`, `os:needs-info`, `os:ready`, `os:in-progress`, `os:blocked`, `os:wontfix`, `os:done`.
+Review (PR): `os:needs-review`, `os:in-review`, `os:changes`, `os:ready-human`, `os:blocked`.
 Type: `os:spec`, `os:ticket`, `os:bug`, `os:feature`, `os:refactor`, `os:chore`.
-PR: `os:needs-review` (head awaits review), `os:reviewing` (reviewer claimed).
 
 ### Modes
 - **Facilitator**: writes artifacts; never code.
 - **Author**: writes branch, commits, PR; never reviews; merges only when the brief names it merger.
-- **Reviewer**: no code writes; never edits, pushes, or resolves threads; merges only when the brief names it merger.
-- **Watcher**: loads after a PR or review; role-scoped; stops on merge/close/user stop.
-- Two watchers may share a PR: one author (writer), one reviewer (no code writes).
+- **Reviewer**: no code writes; never edits, pushes, or resolves threads; reviews one head, comments the verdict, stops; merges only when the brief names it merger.
+- **Watcher**: loads after a PR; the author watches until merged or closed; the reviewer does not persist.
 - Manual skills run only when the user asks; `os-pr-watch` is the only automatic skill.
 - A manual skill may load as a prerequisite of a skill the user invoked; it never self-starts.
 
 ### Authority
-Behavior: spec. Scope: ticket. Handoff: brief. Delta: comments newer than `brief.at` — context, not behavior. Code: evidence.
+Behavior: spec. Scope: ticket. Handoff: brief. Delta: comments newer than `brief.at` — context, not behavior. Code: evidence. Review: claim, not authority; answer `fixed` or `declined` + evidence.
 Conflict: stop and quote both sources; never pick silently.
 
 ### Preflight
@@ -45,7 +44,7 @@ Test: `discover` · Lint: `discover` · Build: `discover`
 
 ### Rules
 - One writer per branch: `os/<issue>-<slug>`. Push it before work; a rejected push means another writer owns the issue.
-- Claims: the branch locks authorship, `os:reviewing` locks review. Labels index; markers and SHAs are truth.
+- Claims: the branch locks authorship, PR `os:in-review` locks review. Labels index; markers and SHAs are truth.
 - Evidence before claims: command + observed output.
 - Right-size: typo → ticket; behavior or 3+ files → spec.
 - Never weaken a gate (test, skip, timeout, snapshot, CI, suppression) without human sign-off.
@@ -54,5 +53,5 @@ Test: `discover` · Lint: `discover` · Build: `discover`
 
 ### References
 `.openship/ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`, `EVALS.md`.
-<!-- os:version 0.1.0 -->
+<!-- os:version 0.2.0 -->
 <!-- os:end -->

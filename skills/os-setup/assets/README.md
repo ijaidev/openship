@@ -22,15 +22,14 @@ Each skill stands alone. Invoking a downstream skill builds a missing prerequisi
 | Review | PR comment `OS-REVIEW` | Head SHA + verdict + findings |
 | Fix | PR comment `OS-FIX` | Finding IDs + evidence |
 
-One behavior source. A comment that changes behavior edits the spec first. A one-line fix may have no spec; the ticket is then the only artifact.
+One behavior source. A comment that changes behavior edits the spec first. A one-line fix may have no spec; the ticket is then the only artifact. Review is a claim, not authority: the author answers `fixed` or `declined` + evidence.
 
 ## State
 
-`os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:in-review` → `os:changes` → `os:in-review` → `os:ready-human` → `os:done`
+Issue: `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os:done`
+PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:ready-human`
 
-`os:blocked` and `os:wontfix` stop the flow until a human acts. Labels are descriptive, not enforced. The branch locks authorship; `os:reviewing` locks review.
-
-PRs add `os:needs-review` and `os:reviewing`; these sit beside issue state, not instead of it.
+`os:blocked` and `os:wontfix` stop the flow until a human acts. The issue stays `os:in-progress` from claim to merge; review state is on the PR. The branch locks authorship; PR `os:in-review` locks review.
 
 ## Autonomy
 
@@ -42,6 +41,8 @@ PRs add `os:needs-review` and `os:reviewing`; these sit beside issue state, not 
 | `ship` | Merge when the gate is green; the brief names the merger |
 
 Default `deliver`. Merge is a per-task grant, not a default. The merger runs the post-merge order: ticket done, frontier promoted, spec closed only when every `R#` is covered.
+
+The reviewer posts a verdict and stops. The author watches through `os:ready-human` until merged or closed.
 
 ## Files
 
@@ -64,7 +65,7 @@ Default `deliver`. Merge is a per-task grant, not a default. The merger runs the
 | `/os-triage` | yes | Classify and route an issue |
 | `/os-implement` | yes | Build a ticket, verify, open a PR |
 | `/os-review` | yes | Review a PR against its spec |
-| `/os-pr-watch` | auto | Watch a PR as author or reviewer |
+| `/os-pr-watch` | auto | Watch a PR as author; reviewer only on request |
 
 ## Update
 
