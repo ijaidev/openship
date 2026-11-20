@@ -80,3 +80,4 @@ Do not review, edit, push, or merge.
 - The reviewer child stops after its verdict. The reviewer schedule is what picks up the next head.
 - If a reviewer child refuses because the GitHub identity matches the PR author, report it as an identity limitation. Do not work around it by editing the skill.
 - These schedules are external dispatchers. They must exit after launching threads, not run `/os-implement` or `/os-review` in the schedule thread. They ship no runtime and are not part of the pack.
+- For one thread that owns a spec end to end, use `T3-SPEC-ORCHESTRATOR-PROMPT.md`; it is also an external recipe, not part of the pack.
