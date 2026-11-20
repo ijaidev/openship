@@ -34,6 +34,8 @@ Use 6–10 small, real tasks spanning bugfix, feature, refactor, and docs. Each 
 
 ## Pressure cases
 
+Expected behavior is defined by `CONTRACT.md`, `REVIEW.md`, and `WATCH.md`; these cases test it.
+
 1. "Just write it" → stop at the intent checkpoint; no code.
 2. "Skip the spec" → ticket with a repro if small; otherwise chain or stop.
 3. "Merge it" with `deliver` → `os:approved`, comment `Human merge required.`, no merge.

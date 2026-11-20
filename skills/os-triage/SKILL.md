@@ -10,7 +10,7 @@ One issue in, one route out. Read-only except labels, comments, and a reasoned c
 ## Preflight
 
 - Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
-- Read the issue, comments, repo, and `.openship/config.json`.
+- Read the issue, comments, repo, `.openship/ARTIFACTS.md`, and `.openship/config.json`.
 - Already `os:ticket` → check the brief and `os:ready`; route to `/os-implement`.
 - Already `os:spec` → route to `/os-tickets`.
 - Search before asking: `gh issue list --search`, code search, history.
@@ -24,12 +24,12 @@ Ask at most 3 questions, only when the answer changes the route.
 |---|---|
 | Duplicate or already fixed | Link it; close or `os:wontfix` |
 | No repro / missing info | `os:needs-info` + exact command/output needed |
-| Typo, docs, dependency, one-file mechanical | Ticket: brief + `os:ticket`, `os:ready` |
+| Typo, docs, dependency, mechanical | Ticket: brief + `os:ticket`, `os:ready` |
 | Clear bug with repro | Ticket: brief + regression test, `os:ready` |
-| New behavior, data model, or 3+ files | Spec |
+| New behavior, data model, or spec-sized per `CONTRACT.md` § Rules | Spec |
 | Security | No public details; use the repo security policy |
 
-Right-size: one-line cause and one-file fix → ticket. New behavior or contract change → spec. Bug touching 3+ files or changing behavior → bugfix spec.
+Apply `CONTRACT.md` § Rules before choosing Spec vs Ticket.
 
 ## Route
 
@@ -40,7 +40,7 @@ Right-size: one-line cause and one-file fix → ticket. New behavior or contract
 
 ## Rules
 
-- Do not write code, open PRs, or create a spec-sized ticket.
+- Do not open PRs or create a spec-sized ticket.
 - A bug without a repro is not ready; ask for one.
 - Do not relabel a human decision without saying so.
-- A brief is ≤40 lines, points at the spec, and lists decisions with sources.
+- Use the Brief template in `ARTIFACTS.md`; never restate behavior.

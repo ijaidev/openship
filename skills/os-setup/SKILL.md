@@ -11,34 +11,37 @@ One install per repo. Idempotent. No runner, scheduler, queue, or issues.
 
 - Confirm the repo root: `git rev-parse --show-toplevel`.
 - Resolve `assets/` relative to this `SKILL.md`, not the current directory.
-- Read an existing `.openship/config.json` and `AGENTS.md`. Never assume a fresh repo.
-- Invalid `config.json` → stop and show the parse error; never overwrite it.
+- Read an existing `.openship/config.json` and `AGENTS.md`; never assume a fresh repo.
+- Invalid `config.json`, or `config.version` other than `1` → stop and show it; never overwrite.
 - Malformed `<!-- os:begin -->` / `<!-- os:end -->` markers → stop and show them.
 
 ## Plan
 
 Build the full write plan before changing anything.
 
-1. **References.** Target `.openship/{CONTRACT,ARTIFACTS,REVIEW,WATCH,DEBUG}.md`, `VERSION`.
+1. **References.** `CONTRACT.md`, `ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`.
    - Missing → copy from `assets/`.
    - Present and identical → skip.
-   - Present and different → keep the local copy unless the user approves the diff.
-2. **Pointer.** Render `assets/AGENTS.block.md`.
+   - Present and different → approved → copy; declined → keep local and mark the install `partial`.
+2. **Version.** `VERSION` is metadata, not a reference.
+   - Every reference current → write `assets/VERSION` to `.openship/VERSION`.
+   - Any reference declined → leave `.openship/VERSION` unchanged and report `partial — version not bumped`.
+3. **Pointer.** Render `assets/AGENTS.block.md`.
    - Markers `<!-- os:begin -->` and `<!-- os:end -->` exist → replace the block.
    - No markers → append one blank line, then the block.
    - Preserve every byte outside the markers.
-   - Replace `<!-- os:version … -->` with the version from `assets/VERSION`.
-3. **Config.** Merge `assets/config.default.json` into `.openship/config.json`: existing keys win, missing keys are added.
-4. **Commands.** Detect from the repo and propose one line:
+   - Replace `<!-- os:version … -->` (empty or filled) with the version in `.openship/VERSION`; if no version exists, keep the existing marker.
+4. **Config.** Merge `assets/config.default.json` into `.openship/config.json`: existing keys win, missing keys are added. Never delete a key.
+5. **Commands.** Detect from the repo and propose one line:
    - `package.json` scripts: `test`, `lint`, `build`
    - `Makefile` targets of the same names
    - `Cargo.toml`, `pyproject.toml`, `go.mod`, `justfile`
    - Leave `null` when unknown. Never invent a command.
-5. **Labels.** Read `assets/labels.tsv` (tab-separated: name, color, description). When authenticated, compare with `gh label list`; create or update the set, never delete.
+6. **Labels.** Read `assets/labels.tsv` (tab-separated: name, color, description). When authenticated, compare with `gh label list`; create or update the set, never delete.
 
 ## Confirm
 
-- No file changes and every label exists with the expected color and description → print `OpenShip is up to date (<version>).` and stop.
+- No writes, every reference identical to `assets/`, and every label exists with the expected color and description → print `OpenShip is up to date (<version>).` and stop.
 - Only missing files with no conflicts → apply; os-setup was explicitly invoked.
 - A changed reference, a changed `AGENTS.md` pointer, or a config value that would change behavior → show one combined diff and ask once.
 - Never ask per file.
@@ -47,15 +50,22 @@ Build the full write plan before changing anything.
 
 ```bash
 SKILL_DIR="<absolute dir of this SKILL.md>"
+REFS="CONTRACT.md ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md"
 mkdir -p .openship
-for f in CONTRACT.md ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md; do
+# Create missing references; copy approved diffs before this check.
+for f in $REFS; do
   [ -e ".openship/$f" ] || cp "$SKILL_DIR/assets/$f" ".openship/$f"
 done
-cp "$SKILL_DIR/assets/VERSION" .openship/VERSION
+# A remaining difference is a declined or local edit: keep it and stay partial.
+partial=0
+for f in $REFS; do
+  cmp -s "$SKILL_DIR/assets/$f" ".openship/$f" || partial=1
+done
+[ "$partial" -eq 0 ] && cp "$SKILL_DIR/assets/VERSION" .openship/VERSION
 ```
 
-- Copy an existing reference only after the user approves its diff; otherwise leave it untouched.
-- Write the merged `AGENTS.md` and `.openship/config.json`, with the detected commands in `config.json`. Unknown stays `null` and `discover`.
+- Copy an approved reference explicitly before the check; the loop only creates missing files.
+- Write the merged `AGENTS.md` and `.openship/config.json`, with the detected commands in `config.json`.
 - Create labels:
 
 ```bash
@@ -74,9 +84,9 @@ done < "$SKILL_DIR/assets/labels.tsv"
 Print, in this order:
 
 1. Files written / skipped.
-2. Labels created / updated / skipped.
+2. Labels applied, or skipped when `gh` is unavailable.
 3. Detected commands, or `discover` where unknown.
-4. Version.
+4. Version, or `partial — version not bumped`.
 5. One next command:
    - fuzzy idea → `/os-grill`
    - clear change → `/os-spec`
@@ -86,4 +96,4 @@ Recommend committing `AGENTS.md`, `.openship/`, and `skills-lock.json`.
 
 ## Refresh
 
-After `npx skills update`, run `/os-setup` again. The version stamp exposes a stale pointer. A locally edited reference is never clobbered without a diff.
+After `npx skills update`, run `/os-setup` again. A full update advances `VERSION`; a declined reference leaves the install partial and the stamp unchanged. A locally edited reference is never clobbered without a diff.

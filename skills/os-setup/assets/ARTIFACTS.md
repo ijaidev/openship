@@ -2,6 +2,23 @@
 
 Provenance: Intent → Spec → Ticket → Brief → PR → Review. Every artifact names its parent.
 
+## Intent
+
+`/os-grill` output. Decisions, not behavior. Optional durable copy: `docs/intent/<slug>.md`.
+
+```markdown
+## Intent
+Problem: ...
+Outcome: ...
+In scope: ...
+Out of scope: ...
+Constraints: ...
+Hazards: ...
+Open: none
+```
+
+Rules: ≤1 page; every line is a decision or a constraint; no requirements, file paths, or implementation. `Open: none` is the handoff gate.
+
 ## Spec (feature)
 
 ```markdown
@@ -40,11 +57,11 @@ S2. ...
 - [ ] ...
 ```
 
-Rules: behavioral and testable; no file paths or line numbers; ≤120 lines; split if longer. `Status` moves draft → ready on confirm; `shipped` only through the post-merge check in `WATCH.md`.
+Rules: behavioral and testable; one behavior per `R#`; every `R#` has at least one `S#`; no file paths or line numbers; ≤120 lines; split if longer. `Status` moves draft → ready on confirm; `shipped` only through the post-merge check in `WATCH.md`.
 
 ## Spec (bugfix)
 
-Use when the fix touches 3+ files or changes behavior. Otherwise write a ticket with a repro.
+Use when the fix is spec-sized per `CONTRACT.md` § Rules. Otherwise write a ticket with a repro.
 
 ```markdown
 Status: draft | ready | shipped
@@ -81,7 +98,7 @@ A comment on the issue. Handoff memo, not a mini-spec.
 **Ticket:** #N
 **Category:** bug | feature | refactor | chore
 **Autonomy:** advise | build | deliver | ship
-**Merger:** author | reviewer
+**Merger:** author (default) | reviewer
 
 ### Decisions made
 - <decision> — spec §R2 / comment <link>
@@ -101,7 +118,7 @@ A comment on the issue. Handoff memo, not a mini-spec.
 - ...
 ```
 
-Rules: ≤40 lines; no behavior restatement; every decision has a source; `os:ready` means no open questions. Durability over precision: a stable decision beats a precise guess. No spec: `spec=none`; the ticket is the only artifact. Only the user authorizes `ship` or a reviewer merger; never self-grant.
+Rules: ≤40 lines; no behavior restatement; every decision has a source; `os:ready` means no open questions. Durability over precision: a stable decision beats a precise guess. No spec: `spec=none`; the ticket is the only artifact. `ship` and a reviewer merger need the user's explicit words; see `CONTRACT.md` § Autonomy.
 
 ## Ticket
 
@@ -193,6 +210,7 @@ Verdict: APPROVE | CHANGES | BLOCKED
 
 ```markdown
 OS-FIX 1
+<!-- os:fix head=<sha> review=<id> -->
 Head: <sha>
 Review: <review comment link>
 

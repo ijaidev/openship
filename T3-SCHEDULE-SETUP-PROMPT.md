@@ -1,10 +1,12 @@
 # T3 SCHEDULE SETUP PROMPT
 
+External recipe. Not installed by `os-setup`, not part of the OpenShip pack, and ships no runtime. It only launches skills; the skills own readiness, claims, and merge.
+
 Paste everything below the line into a T3 thread.
 
 ---
 
-You are setting up the T3 schedules for OpenShip in the **current project**.
+You are setting up optional T3 schedules that dispatch OpenShip skills in the **current project**.
 
 Assume OpenShip is already installed here: `AGENTS.md` has the `## OpenShip` pointer and `.openship/CONTRACT.md` exists. If not, stop and tell the user to run `/os-setup` first. Do not install OpenShip yourself.
 
@@ -39,17 +41,18 @@ If you cannot determine the current project or the path is not the OpenShip repo
 Title: `OpenShip author dispatch`
 
 ```text
-You are the OpenShip author orchestrator, not the author.
+You are the OpenShip author dispatcher, not the author.
 Do not implement, edit, or merge.
 
-1. Find open issues labeled os:ready and os:ticket, with an "## Agent Brief"
-   comment, no os/<n>-* branch, no linked PR, and all blockers closed.
+1. Find open issues labeled os:ready and os:ticket.
 2. If none, reply "No ready ticket." and stop.
 3. For each issue, call t3_thread_launch with:
    title:   "Implement #<n>: <short title>"
    message: "/os-implement #<n>"
    Omit projectId and runtimeMode to inherit this project and mode.
-4. Do not wait, watch, or implement. Reply with the thread links and exit.
+4. Do not verify readiness yourself: /os-implement checks the brief, blockers,
+   claim, branch, and PR, and stops if the ticket is not ready.
+5. Do not wait, watch, or implement. Reply with the thread links and exit.
 ```
 
 ## Reviewer schedule
@@ -57,17 +60,18 @@ Do not implement, edit, or merge.
 Title: `OpenShip reviewer dispatch`
 
 ```text
-You are the OpenShip reviewer orchestrator, not the reviewer.
+You are the OpenShip reviewer dispatcher, not the reviewer.
 Do not review, edit, push, or merge.
 
-1. Find open PRs labeled os:needs-review and not os:in-review,
-   os:changes, or os:approved.
+1. Find open PRs labeled os:needs-review and not os:in-review.
 2. If none, reply "No review needed." and stop.
 3. For each PR, call t3_thread_launch with:
    title:   "Review PR #<n>"
    message: "/os-review #<n>"
    Omit projectId and runtimeMode to inherit.
-4. Do not wait or review. Reply with the thread links and exit.
+4. Do not verify readiness yourself: /os-review claims the head and stops if
+   another live claim exists.
+5. Do not wait or review. Reply with the thread links and exit.
 ```
 
 ## Notes for the setup agent
@@ -75,4 +79,4 @@ Do not review, edit, push, or merge.
 - The author child watches its PR, so the fix loop for `os:changes` is covered. Do not create a fix schedule.
 - The reviewer child stops after its verdict. The reviewer schedule is what picks up the next head.
 - If a reviewer child refuses because the GitHub identity matches the PR author, report it as an identity limitation. Do not work around it by editing the skill.
-- These schedules are dispatchers. They must exit after launching threads, not run `/os-implement` or `/os-review` in the schedule thread.
+- These schedules are external dispatchers. They must exit after launching threads, not run `/os-implement` or `/os-review` in the schedule thread. They ship no runtime and are not part of the pack.

@@ -5,7 +5,7 @@ description: "Manual. Interrogate a fuzzy idea into decisions before any spec or
 
 # Grill
 
-Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
+Read `.openship/CONTRACT.md` and `.openship/ARTIFACTS.md`; absent → stop: `/os-setup` first.
 
 Goal: a decision-complete intent in ≤10 questions. No spec, no code, no issue.
 
@@ -33,19 +33,8 @@ Ask only what is unresolved:
 
 ## Output
 
-When done, print:
-
-```markdown
-## Intent
-Problem: ...
-Outcome: ...
-In scope: ...
-Out of scope: ...
-Constraints: ...
-Hazards: ...
-Open: none
-```
+Fill and print the Intent template from `ARTIFACTS.md`.
 
 Then: `Next: /os-spec.`
 
-Write `docs/intent/<slug>.md` only if the user asks for a durable copy. Otherwise stop here. Do not create a spec or an issue from this skill.
+Write the optional durable copy only if the user asks. Do not create a spec or an issue from this skill.

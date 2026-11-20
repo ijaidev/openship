@@ -6,7 +6,7 @@ Review the head SHA, not the author's report. Read spec → ticket → brief →
 
 ## Two axes
 
-1. **Spec compliance** — every `R#` and `S#`: pass, fail, or not verifiable.
+1. **Spec compliance** — every `R#` and `S#` (or a bugfix spec's current, expected, and unchanged behavior): pass, fail, or not verifiable.
 2. **Quality** — correctness, security, tests, scope, operability.
 
 ## Severity
@@ -59,7 +59,7 @@ Any of these is a blocker until a human signs off:
 - Re-review the delta and open IDs, not the whole PR.
 - The author checks each finding against the spec: `fixed` or `declined` + evidence.
 - A declined blocker is escalated, not ignored.
-- After 3 rounds without convergence: `os:blocked`, stop.
+- After the round limit without convergence: `os:blocked`, stop.
 
 ## Rules
 
