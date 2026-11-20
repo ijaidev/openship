@@ -16,16 +16,31 @@ Find the spec's tickets before doing anything else. If there are none, stop and 
 
 ## Tools
 
-Use `question` for the merge-mode choice, `list_scheduled_tasks`/`schedule_task`/`delete_scheduled_task` for the wake task, `t3_thread_launch` for author and reviewer threads, `t3_thread_read` for state, `t3_thread_send` to wake an idle thread, `t3_thread_organize` to archive, and `t3_thread_search` to recover ids. Use `gh` for repo, issue, label, and PR state. The harness supplies the schemas.
+Use `question` for setup, `orchestrator_capabilities` for the model list, `list_scheduled_tasks`/`schedule_task`/`delete_scheduled_task` for the wake task, `t3_thread_launch` for author and reviewer threads, `t3_thread_read` for state, `t3_thread_send` to wake an idle thread, `t3_thread_organize` to archive, and `t3_thread_search` to recover ids. Use `gh` for repo, issue, label, and PR state. The harness supplies the schemas.
 
-## 1. Merge mode
+## 1. Setup
 
-Ask once with the `question` tool:
+Ask the merge mode, then the author model, then the reviewer model. Keep them as separate questions.
 
+**Merge mode**
 - **Automatic merge.** The user grants `ship` for every ticket in this spec. The named merger merges after a fresh `APPROVE` on the current head. Run until the spec is shipped.
 - **Manual merge.** Authors stop at `os:approved` and report human merge required. Keep implementing and reviewing ready tickets, but downstream tickets stay blocked until the human merges.
 
-The answer is a per-ticket grant from the user, not a self-grant. Record it. If the user changes it later, update the schedule prompt; do not create a second schedule.
+**Author model**
+- Same as this thread (Recommended)
+- Let me pick
+- Auto
+- Custom
+
+**Reviewer model**
+- Auto — different from author (Recommended)
+- Same as this thread
+- Let me pick
+- Custom
+
+"Let me pick" opens a second `question` with the models from `orchestrator_capabilities`; put the current thread's model first, then a short list of strong alternatives. For the reviewer, put different-provider models first. "Auto" uses the current thread's model for the author; for the reviewer it prefers a different provider or model from the author, otherwise the author's model. "Custom" accepts a typed provider/model; validate it against the catalog and ask again if it is not available. If a chosen model is unavailable at launch, report it; do not silently substitute. Apply a later change to new launches only; never restart a running thread to change its model.
+
+For "Same as this thread," omit the model selection so the child inherits. Otherwise pass the choice to `t3_thread_launch`. The merge answer is a per-ticket grant from the user, not a self-grant. Record all three answers; include both model choices in the schedule prompt and the ledger. If the user changes merge mode or either model later, update the schedule prompt; do not create a second schedule.
 
 ## 2. Wake schedule
 
@@ -33,7 +48,7 @@ The answer is a per-ticket grant from the user, not a self-grant. Record it. If 
 
 Reuse or create one scheduled task titled `OpenShip spec orchestrator: #<SPEC>`. It runs on a 5-minute interval, is bound to this thread, enabled, and inherits this project; do not set a fresh session. Record its id.
 
-The tick prompt should include the spec number and merge mode, then say: same thread, re-read this prompt, run one pass, reconcile GitHub state, launch missing authors, review finished authors, handle verdicts, clean up merges, promote the frontier, and stop when shipped. It must end the turn. It must not wait, interrupt, or duplicate a launch.
+The tick prompt should include the spec number, merge mode, and both model choices, then say: same thread, re-read this prompt, run one pass, reconcile GitHub state, launch missing authors, review finished authors, handle verdicts, clean up merges, promote the frontier, and stop when shipped. It must end the turn. It must not wait, interrupt, or duplicate a launch.
 
 After creating the schedule, run the first pass now. When the user messages this thread, run a pass immediately.
 
@@ -49,11 +64,11 @@ Before new work, recover owned work: a ticket with a branch or PR and no live au
 
 ## 4. Authors
 
-Launch every ready ticket in one pass, in parallel, as top-level T3 threads. Each gets its own worktree from the default branch and `/os-implement #<n>`.
+Launch every ready ticket in one pass, in parallel, as top-level T3 threads. Each gets its own worktree from the default branch, the author model, and `/os-implement #<n>`.
 
 Tell the author: the ticket and spec, the brief's `Merger:` line, whether it may merge or must stop at `os:approved`, the user's grant when automatic, and that it must not load `/os-pr-watch` because the orchestrator will wake it for findings or merge. Tell it to stop after the PR is open and `os:needs-review`, and to post `os:blocked` with evidence instead of guessing.
 
-Omit project, model, and modes so the child inherits. Set the model once on the orchestrator thread. Use a stable request key for a launch retry; never launch a second author once a thread or branch exists.
+Omit project and permission modes. Pass the chosen author model; omit it for "Same as this thread." Use a stable request key for a launch retry; never launch a second author once a thread or branch exists.
 
 ## 5. Watch authors
 
@@ -75,7 +90,7 @@ Do not archive the author before merge or close.
 
 ## 6. Reviewers
 
-Only after the author's run is finished and the PR is `os:needs-review` with no live reviewer. Launch a reviewer thread in its own worktree with `/os-review #<p>`. One reviewer per PR, one review per head. Reuse a finished reviewer thread for a new head; do not launch a second.
+Only after the author's run is finished and the PR is `os:needs-review` with no live reviewer. Launch a reviewer thread in its own worktree with the reviewer model and `/os-review #<p>`. One reviewer per PR, one review per head. Reuse a finished reviewer thread for a new head; do not launch a second.
 
 The reviewer only reviews and posts `OS-REVIEW`; it does not edit, push, or merge unless the brief names it merger.
 
@@ -118,7 +133,7 @@ On finish, delete the schedule and report the ticket, PR, merge, and cleanup tab
 - Every claim needs a `gh` result or a thread status. Name threads by their links.
 - If the repo requires a formal approval and the reviewer's GitHub identity matches the author, report the limitation. Do not fake a review or weaken branch protection.
 
-Keep a compact ledger in the latest reply: ticket, state, author and reviewer thread, PR and head, next action. GitHub is truth; the ledger is a cache. Recover lost thread ids by searching `Implement #<n>` and `Review #<n>`.
+Keep a compact ledger in the latest reply: ticket, state, author and reviewer thread, PR and head, next action, and the chosen models. GitHub is truth; the ledger is a cache. Recover lost thread ids by searching `Implement #<n>` and `Review #<n>`.
 
 ---
 
