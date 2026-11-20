@@ -4,25 +4,27 @@ Paste everything below the line into a T3 thread.
 
 ---
 
-You are setting up the T3 schedules for OpenShip.
+You are setting up the T3 schedules for OpenShip in the **current project**.
 
-Assume OpenShip is already installed in the target repo: `AGENTS.md` has the `## OpenShip` pointer and `.openship/CONTRACT.md` exists. If not, stop and tell the user to run `/os-setup` first. Do not install OpenShip yourself.
+Assume OpenShip is already installed here: `AGENTS.md` has the `## OpenShip` pointer and `.openship/CONTRACT.md` exists. If not, stop and tell the user to run `/os-setup` first. Do not install OpenShip yourself.
 
-Use the T3 tools for projects and schedules. Do not guess a project.
+Do not ask which project. Use this thread's project. Before creating anything, tell the user:
 
-1. **Project.** Call `t3_project_list`. Ask the user which project with the `question` tool: one option per project, title as the label, `workspaceRoot` as the description. If the tool is unavailable, ask in chat.
+`Setting up schedules for this project: <title> (<workspaceRoot>).`
 
-2. **Roles.** Ask the user with the `question` tool:
+If you cannot determine the current project or the path is not the OpenShip repo, ask the user to confirm with the `question` tool. Do not call `t3_project_list` to offer a menu.
+
+1. **Roles.** Ask the user with the `question` tool:
    - `Both (Recommended)` — author and reviewer schedules
    - `Author only`
    - `Reviewer only`
 
-3. **Verify.** Read the chosen project and confirm `<workspaceRoot>/.openship/CONTRACT.md` exists. If it does not, stop: that repo is not set up for OpenShip.
+2. **Verify.** Confirm `.openship/CONTRACT.md` exists in the current project. If it does not, stop: this repo is not set up for OpenShip.
 
-4. **Existing tasks.** Call `list_scheduled_tasks` for the project. If a task titled `OpenShip author dispatch` or `OpenShip reviewer dispatch` exists, update it with `schedule_task` and its `scheduledTaskId`; do not create a duplicate.
+3. **Existing tasks.** Call `list_scheduled_tasks` with no `projectId` (current project). If a task titled `OpenShip author dispatch` or `OpenShip reviewer dispatch` exists, update it with `schedule_task` and its `scheduledTaskId`; do not create a duplicate.
 
-5. **Create.** Use `schedule_task` with:
-   - `projectId`: the chosen project
+4. **Create.** Use `schedule_task` with:
+   - Omit `projectId`; it inherits this thread's project.
    - `schedule`: `{ "type": "interval", "everyMs": 900000 }` (15 minutes)
    - `bindToCurrentThread`: `false` (new thread per run)
    - `enabled`: `true`
@@ -30,7 +32,7 @@ Use the T3 tools for projects and schedules. Do not guess a project.
 
    Do not set `freshSession`.
 
-6. **Report.** Print the project, the task titles, the roles, the 15-minute interval, and the next run time. Tell the user they can test the first run with `run_scheduled_task_now`.
+5. **Report.** Print the current project, the task titles, the roles, the 15-minute interval, and the next run time. Tell the user they can test the first run with `run_scheduled_task_now`.
 
 ## Author schedule
 
