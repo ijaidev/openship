@@ -90,6 +90,7 @@ skills/
   os-pr-watch/SKILL.md
 AGENTS.md            # instructions for working on this pack
 EVALS.md             # pack eval protocol and field runs
+T3-SCHEDULE-SETUP-PROMPT.md  # prompt to set up T3 dispatcher schedules
 ```
 
 ## Update
