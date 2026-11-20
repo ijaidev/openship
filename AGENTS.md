@@ -9,6 +9,7 @@ OpenShip is a pack of independent agent workflows for shipping software. This fi
 - `README.md` — human-facing install and usage.
 - `EVALS.md` — pack evaluation protocol and field-run results. Not installed.
 - `T3-SCHEDULE-SETUP-PROMPT.md` — optional external T3 recipe. Not installed; ships no runtime.
+- `T3-SPEC-ORCHESTRATOR-PROMPT.md` — optional external T3 spec orchestrator recipe. Not installed; ships no runtime.
 
 ## Rules
 
