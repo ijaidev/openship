@@ -76,6 +76,7 @@ skills/
 AGENTS.md            # instructions for working on this pack
 EVALS.md             # pack eval protocol and field runs
 T3-SCHEDULE-SETUP-PROMPT.md  # optional external T3 recipe; not installed
+T3-SPEC-ORCHESTRATOR-PROMPT.md  # optional external T3 spec orchestrator; not installed
 ```
 
 ## Update
