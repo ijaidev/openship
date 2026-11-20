@@ -17,7 +17,7 @@ The issue stays `os:in-progress` from claim to merge. Review state lives on the 
 
 ## Transitions
 
-- Author claim: issue `os:ready` → `os:in-progress`.
+- Author claim: issue `os:ready` → `os:in-progress`, before the spec read or any work.
 - Author push: PR `os:needs-review`; issue stays `os:in-progress`.
 - Reviewer claim: PR `os:needs-review` → `os:in-review`.
 - Verdict: `os:in-review` → `os:changes` | `os:approved` | `os:blocked`.
@@ -38,9 +38,9 @@ PRs use the same issues endpoint.
 
 ## Claims
 
-- Author: one branch per issue, `os/<issue>-*`. Push it before work. A rejected push means another writer owns it; stop. Set `os:in-progress` only after the push. Keep it until merge. A second slug is not a second claim.
+- Author: set `os:in-progress` first, before reading the spec or creating the branch. Then push one branch per issue, `os/<issue>-*`, before editing. A rejected push means another writer owns it; stop. Keep the label until merge. A second slug is not a second claim.
 - Reviewer: take a head with `os:needs-review` (or an explicit user request) and no live `os:in-review`. Post the claim marker, re-read; an earlier claim for the same head wins. Then replace `os:needs-review` with `os:in-review`, review that head, post `OS-REVIEW`. Clear the claim only if the head is still latest; if it moved, restore `os:needs-review`.
-- Stale: `os:in-review` with no claim activity for 30 minutes and no verdict on that head may be taken over. Delete a claim branch only when it has no PR and no commit newer than the claim.
+- Stale: `os:in-review` with no claim activity for 30 minutes and no verdict on that head may be taken over. `os:in-progress` with no branch or PR and no issue activity for 30 minutes returns to `os:ready`. Delete a claim branch only when it has no PR and no commit newer than the claim.
 - Labels are indexes; the branch ref and the `head=<sha>` markers are truth.
 
 ## Markers

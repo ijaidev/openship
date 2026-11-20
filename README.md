@@ -50,7 +50,7 @@ v1 targets GitHub. The skills are harness-agnostic; `gh` is the only forge depen
 - **One behavior source.** The spec issue states behavior. The ticket narrows scope. The brief is a comment that points at the spec and records decisions. A comment that changes behavior edits the spec first. A one-line fix may have no spec; the ticket is then the only artifact.
 - **Evidence before claims.** A command and its observed output, from this session. "Should work" is not evidence.
 - **Right-size.** A typo gets a ticket. New behavior or 3+ files gets a spec.
-- **One writer.** The author owns the branch `os/<issue>-<slug>`. The reviewer reviews one head and stops; the author watches through merge. Only the author writes code.
+- **One writer.** The author claims the issue `os:in-progress` before any work, then owns the branch `os/<issue>-<slug>`. The reviewer reviews one head and stops; the author watches through merge. Only the author writes code.
 - **Review is a claim.** The spec is authoritative. The author answers each finding with `fixed` or `declined` + evidence; silent compliance is a defect.
 - **Merge is a grant.** Default autonomy is `deliver`: open and fix the PR, never merge. `ship` is explicit, per task, and names the merger. The merger closes the spec only when every requirement is covered.
 - **Gate integrity.** Weakening a test, skip, timeout, snapshot, CI step, or suppression is a blocker until a human signs off.
@@ -72,7 +72,7 @@ Issue: `os:triage` → `os:needs-info` | `os:ready` → `os:in-progress` → `os
 
 PR: `os:needs-review` → `os:in-review` → `os:changes` → `os:needs-review` → `os:in-review` → `os:approved`
 
-`os:blocked` and `os:wontfix` stop the flow until a human acts. The issue stays `os:in-progress` from claim to merge; review state lives on the PR. The branch locks authorship; PR `os:in-review` locks review.
+`os:blocked` and `os:wontfix` stop the flow until a human acts. The issue is claimed before work and stays `os:in-progress` from claim to merge; review state lives on the PR. The branch locks authorship; PR `os:in-review` locks review.
 
 ## Repo layout
 

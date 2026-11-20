@@ -38,8 +38,8 @@ Conflict: stop and quote both sources; never pick silently.
 `advise` analyze · `build` commit · `deliver` PR + fix · `ship` merge on green, per-task grant naming the merger. Default: `deliver`.
 
 ## Rules
-- One writer per branch: `os/<issue>-<slug>`. Push it before work; a rejected push means another writer owns the issue.
-- Claims: the branch locks authorship, PR `os:in-review` locks review. Labels index; markers and SHAs are truth.
+- One writer per branch: `os/<issue>-<slug>`. Claim the issue `os:in-progress` first, then push the branch before editing; a rejected push means another writer owns the issue.
+- Claims: `os:in-progress` reserves the issue, the branch locks authorship, PR `os:in-review` locks review. Labels index; markers and SHAs are truth.
 - Labels: `gh api` REST; `gh pr edit` and `gh issue edit` fail on Projects-classic data.
 - Evidence before claims: command + observed output.
 - Right-size: typo → ticket; behavior or 3+ files → spec.
