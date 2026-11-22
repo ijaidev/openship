@@ -9,10 +9,10 @@ No orchestrator in the pack. No queue. No scheduler. You own the trigger.
 One command, from the repo you want to change:
 
 ```bash
-npx skills add ijaidev/openship --skill '*' -a opencode -y
+npx --yes skills add ijaidev/openship --skill '*' -a opencode -y
 ```
 
-Use `-a claude-code`, `-a codex`, or another supported agent. The CLI writes `skills-lock.json`, pinned to the source commit and content hash; commit it so installs are reproducible. If your harness does not map skill names to slash commands, ask for the skill by name.
+Requires Node.js 22.20+. Use `-a claude-code`, `-a codex`, or another supported agent. The CLI writes `skills-lock.json`, pinned to the source commit and content hash; commit it so installs are reproducible. If your harness does not map skill names to slash commands, ask for the skill by name.
 
 ## Setup
 
@@ -82,12 +82,11 @@ T3-SPEC-ORCHESTRATOR-PROMPT.md  # optional external T3 spec orchestrator; not in
 ## Update
 
 ```bash
-npx skills check
-npx skills update
-/os-setup
+npx --yes skills check
+npx --yes skills update
 ```
 
-`npx skills check` shows whether the source has moved since the lock was written; `npx skills update` applies it. `/os-setup` refreshes the installed contract and references and the `AGENTS.md` pointer. It never overwrites a locally edited reference without a diff and a yes. Versioning and partial updates: the `/os-setup` skill.
+Then invoke `/os-setup` in the agent. `npx skills check` shows whether the source has moved since the lock was written; `npx skills update` applies it. `/os-setup` refreshes the installed contract and references and the `AGENTS.md` pointer. It never overwrites a locally edited reference without a diff and a yes. Versioning and partial updates: the `/os-setup` skill.
 
 ## License
 
