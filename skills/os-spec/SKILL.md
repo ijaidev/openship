@@ -11,21 +11,23 @@ Produce one spec. No code, no tickets.
 
 - Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
 - Read `.openship/ARTIFACTS.md` and `.openship/config.json`.
-- Need a clear problem and outcome. Fuzzy → load `/os-grill` per `CONTRACT.md` § Preflight. If the hop budget is exhausted, stop and ask for `/os-grill`. Announce: `No clear outcome — grilling first.`
+- Need a clear problem and outcome. Fuzzy → load `/os-grill` per `CONTRACT.md` § Preflight. If the hop budget is exhausted, stop and report: `/os-grill` required. Announce: `No clear outcome — grilling first.`
 - Right-size per `CONTRACT.md` § Rules. A typo, dependency bump, docs fix, or mechanical change does not get a spec; say so and route to `/os-triage`.
 - Read the code, tests, and docs the behavior touches. Ground every claim.
+
+## Split
+
+Two or more independent outcomes → ask once whether to split; recommend split. Do not write until answered. On split, stop and run `/os-spec` once per outcome; if declined, write one spec and note the combined scope.
 
 ## Write
 
 - Use the feature or bugfix template from `ARTIFACTS.md`. Follow its rules.
 - Set `Status: ready` and `Updated:` to now at creation.
-- Open questions that can change behavior → ask before creating, one at a time, per `CONTRACT.md` § Questions. Never create a spec with unresolved behavior.
+- Open questions that can change behavior → load `/os-grill`; never create a spec with unresolved behavior.
 
-## Confirm and create
+## Create
 
-Show the full spec once. Ask one question: `Create as spec issue?`
-
-On yes:
+Show the full spec once, then create it:
 
 ```bash
 gh issue create --title "<title>" --body-file <tmp> \
@@ -42,5 +44,5 @@ Print the URL and: `Next: /os-tickets #N.`
 
 ## Rules
 
-- One spec per outcome. Two outcomes are two specs.
+- Default: one spec per outcome.
 - Do not create tickets, branches, or PRs here.

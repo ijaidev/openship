@@ -47,7 +47,7 @@ Targets GitHub; `gh` is the only forge dependency.
 
 ## The contract
 
-The installed contract is `.openship/CONTRACT.md`; every workflow skill loads it. It owns authority, modes, autonomy, claims, right-size, and gate integrity.
+The installed contract is `.openship/CONTRACT.md`; every workflow skill loads it. It owns authority, modes, autonomy, claims, right-size, questions, and gate integrity.
 
 Formats and templates: `.openship/ARTIFACTS.md`. Review method: `.openship/REVIEW.md`. Transitions and merge gate: `.openship/WATCH.md`. Debug loop: `.openship/DEBUG.md`.
 

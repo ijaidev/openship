@@ -5,7 +5,7 @@ description: "Manual. Slice a spec into tracer tickets with briefs and native de
 
 # Tickets
 
-Turn one spec into 3–7 vertical tickets. Each is one author, one context window, one demo.
+Turn one spec into vertical tickets. Each is one author, one context window, one demo.
 
 ## Preflight
 
@@ -13,7 +13,7 @@ Turn one spec into 3–7 vertical tickets. Each is one author, one context windo
 - Read the spec per `CONTRACT.md` § Artifacts, its comments, `.openship/ARTIFACTS.md`, and `config.json`.
 - Missing spec → chain to `/os-spec` per `CONTRACT.md` § Preflight. Announce each hop; stop at the budget.
 - Spec has open behavior questions → stop; resolve them in the spec first.
-- Spec touches 3+ independent outcomes → split the spec first.
+- Spec touches 3+ independent outcomes → recommend splitting the spec; ask before slicing.
 
 ## Slice
 
@@ -24,15 +24,22 @@ Turn one spec into 3–7 vertical tickets. Each is one author, one context windo
 - Dependencies form a DAG. No cycles. Every `Blocked by` ticket is created in this batch or already open.
 - Only the frontier (no open blockers) gets `os:ready`. Never use `os:blocked` for dependency waiting; it is for human decisions.
 
+## Size
+
+Default is 3–7 tickets. If the slice lands outside it, stop and ask one question with the count, the options, and your recommendation; do not create until answered.
+
+- **<3**: keep 1–2, or fold into one ticket. Recommend keep when each ticket has a distinct demo; recommend fold when one ticket covers all acceptance and still fits one context window.
+- **>7**: allow more, or split the spec. Recommend split when the spec has 3+ independent outcomes or multiple DAGs; recommend allow when the tickets share one DAG and each still fits one context window.
+
+Recommend from: spec scope, independent outcomes, one demo per ticket, one context window, dependency depth, and risk. On split, stop; do not create tickets. Print: `Split the spec first: /os-spec.`
+
 ## Brief
 
 Post one brief per ticket from the `ARTIFACTS.md` Brief template. Any open question means the ticket is not `os:ready`.
 
-## Confirm and create
+## Create
 
-Show a table: title, type, blocked by, demo, and the first ticket's brief. Ask once: `Create these tickets?`
-
-On yes, for each:
+Show a table: title, type, blocked by, demo, and the first ticket's brief. Then create each:
 
 ```bash
 gh issue create --title "<title>" --body-file <tmp> \

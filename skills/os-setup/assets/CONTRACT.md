@@ -41,7 +41,7 @@ Conflict: stop and quote both sources; never pick silently.
 Default: `config.autonomy`, seeded to `deliver`. Precedence: explicit user instruction > brief > `config.json` > seeded default. A merge always needs the per-task `ship` grant; `config.autonomy = "ship"` is not a grant.
 
 ## Questions
-Ask only when the answer changes the next action; one per turn; include a recommended answer. Never ask what the repo, spec, ticket, or brief can answer. Stop at the skill's budget; stop, or mark `os:blocked` when an artifact exists; never guess.
+Ask only when the answer changes the next action; one per turn; include a recommended answer and why. Never ask what the repo, spec, ticket, or brief can answer. Stop at the skill's budget; stop, or mark `os:blocked` when an artifact exists; never guess.
 
 ## Rules
 - One writer per branch: `os/<issue>-<slug>`. Claim the issue `os:in-progress` first, then push the branch before editing; a rejected push means another writer owns the issue; stop.

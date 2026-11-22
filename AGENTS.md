@@ -16,7 +16,7 @@ OpenShip is a pack of independent agent workflows for shipping software. This fi
 - Templates live only in `skills/os-setup/assets/ARTIFACTS.md`.
 - The always-loaded pointer is `skills/os-setup/assets/AGENTS.block.md`; keep it ≤10 lines. The contract is `skills/os-setup/assets/CONTRACT.md`; keep it ≤60 lines.
 - Behavior lives only in the spec. Scope lives only in the ticket. Handoff lives only in the brief. Never copy one into another.
-- One owner per fact: labels `labels.tsv`; transitions, claims, and watch limits `WATCH.md`; review method and rounds `REVIEW.md`; formats and artifact limits `ARTIFACTS.md`; questions `CONTRACT.md` § Questions; config defaults `config.default.json`. Reference, never restate.
+- One owner per fact: labels `labels.tsv`; transitions, claims, and watch limits `WATCH.md`; review method and rounds `REVIEW.md`; formats and artifact limits `ARTIFACTS.md`; ticket count `os-tickets` § Size; questions `CONTRACT.md` § Questions; config defaults `config.default.json`. Reference, never restate.
 - No in-repo runtime, scheduler, queue, dispatcher, claims service, WIP limit, or GitHub Action. External schedulers may invoke skills; they are recipes, not part of the pack.
 - Evidence over claims: a claim needs a command or observation.
 - No skill needs a prior session; missing prerequisites are produced per `CONTRACT.md` § Preflight.
