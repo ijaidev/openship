@@ -11,9 +11,7 @@ Goal: a decision-complete intent in ≤10 questions. No spec, no code, no issue.
 
 ## Rules
 
-- One question per turn. Never a questionnaire.
-- Every question carries your recommended answer and why. The user can reply "yes".
-- Answer from the repo first: code, docs, ADRs, issues, history. Never ask what you can discover.
+- Follow `CONTRACT.md` § Questions.
 - Challenge a premise once, with evidence. Do not argue.
 - Skip anything the user already answered.
 - Stop when the remaining unknowns cannot change the first ticket.

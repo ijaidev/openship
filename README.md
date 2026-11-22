@@ -9,10 +9,10 @@ No orchestrator in the pack. No queue. No scheduler. You own the trigger.
 One command, from the repo you want to change:
 
 ```bash
-npx skills add ijaidev/openship --skill '*' -a opencode -y
+npx --yes skills add ijaidev/openship --skill '*' -a opencode -y
 ```
 
-Use `-a claude-code`, `-a codex`, or another supported agent. The CLI writes `skills-lock.json`, pinned to the source commit and content hash; commit it so installs are reproducible. If your harness does not map skill names to slash commands, ask for the skill by name.
+Requires Node.js 22.20+. Use `-a claude-code`, `-a codex`, or another supported agent. The CLI writes `skills-lock.json`, pinned to the source commit and content hash; commit it so installs are reproducible. If your harness does not map skill names to slash commands, ask for the skill by name.
 
 ## Setup
 
@@ -47,7 +47,7 @@ Targets GitHub; `gh` is the only forge dependency.
 
 ## The contract
 
-The installed contract is `.openship/CONTRACT.md`; every workflow skill loads it. It owns authority, modes, autonomy, claims, right-size, and gate integrity.
+The installed contract is `.openship/CONTRACT.md`; every workflow skill loads it. It owns authority, modes, autonomy, claims, right-size, questions, and gate integrity.
 
 Formats and templates: `.openship/ARTIFACTS.md`. Review method: `.openship/REVIEW.md`. Transitions and merge gate: `.openship/WATCH.md`. Debug loop: `.openship/DEBUG.md`.
 
@@ -82,12 +82,11 @@ T3-SPEC-ORCHESTRATOR-PROMPT.md  # optional external T3 spec orchestrator; not in
 ## Update
 
 ```bash
-npx skills check
-npx skills update
-/os-setup
+npx --yes skills check
+npx --yes skills update
 ```
 
-`npx skills check` shows whether the source has moved since the lock was written; `npx skills update` applies it. `/os-setup` refreshes the installed contract and references and the `AGENTS.md` pointer. It never overwrites a locally edited reference without a diff and a yes. Versioning and partial updates: the `/os-setup` skill.
+Then invoke `/os-setup` in the agent. `npx skills check` shows whether the source has moved since the lock was written; `npx skills update` applies it. `/os-setup` refreshes the installed contract and references and the `AGENTS.md` pointer. It never overwrites a locally edited reference without a diff and a yes. Versioning and partial updates: the `/os-setup` skill.
 
 ## License
 
