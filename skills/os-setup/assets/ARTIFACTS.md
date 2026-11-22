@@ -108,7 +108,7 @@ A comment on the issue. Handoff memo, not a mini-spec.
 - <gate that must not be weakened>
 
 ### Verification
-- `<command>` → <expected>
+- `<command>` → <expected>, one per declared check; or `manual: <what to exercise>` → <expected>
 - Surface: `<command>` → <observed>; or `best-effort` + why
 
 ### Open questions
@@ -133,7 +133,7 @@ Rules: ≤40 lines; no behavior restatement; every decision has a source; `os:re
 - #...
 
 ## Verification
-- `<command>` → <expected>
+- `<command>` or `manual: <observation>` → <expected>
 
 ## Notes
 <interfaces, decisions, constraints>
@@ -161,7 +161,7 @@ Brief: <comment link>
 - R1: <how it is satisfied or tested>
 
 ## Evidence
-<commands + output; surface run; verification: verified | best-effort | reverted>
+<command or hands-on run + observed result; surface run; verification: verified | best-effort | reverted>
 
 ## Scope
 <deliberately excluded>
@@ -171,8 +171,8 @@ Door: one-way | two-way
 Blast radius: low | medium | high
 
 ## Verification
-- [ ] test
-- [ ] lint / typecheck / build
+- [ ] test or manual check
+- [ ] lint / typecheck / build (if the repo declares them)
 - [ ] surface (if behavior)
 ```
 

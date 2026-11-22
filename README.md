@@ -22,7 +22,7 @@ One command, once per repo:
 /os-setup
 ```
 
-`/os-setup` is idempotent. It writes the `## OpenShip` pointer into `AGENTS.md`, installs the contract and references into `.openship/`, detects test/lint/build commands, creates labels, and prints the next command. It never creates issues, workflows, or a runner.
+`/os-setup` is idempotent. It writes the `## OpenShip` pointer into `AGENTS.md`, installs the contract and references into `.openship/`, creates labels, and prints the next command. Verification commands come from the repo itself — CI, docs, scripts, task targets — never from the pack. It never creates issues, workflows, or a runner.
 
 ## The loop
 

@@ -28,7 +28,7 @@ Use when a test fails, a build breaks, or behavior is wrong.
 ## Verify
 
 - Drive the real surface once: the CLI command, HTTP call, or UI path the change affects.
-- Record the command and the observed result.
+- Record the check and the observed result.
 - Tests alone are `best-effort`; observed behavior is `verified`.
 
 ## Escalate

@@ -29,7 +29,7 @@ Apply `CONTRACT.md` § Autonomy; precedence is there. Stop at the level's bounda
 1. `git fetch`; resume any `os/<issue>-*` branch, or create and push `os/<issue>-<slug>` from the default branch.
 2. Reproduce the bug or write the failing test first. For a feature, test the smallest behavior.
 3. Implement the smallest diff that satisfies every requirement. No drive-by edits; every changed line traces to the ticket and the spec.
-4. Run the commands in `config.commands`; `null` or missing → discover from the repo. For behavior, drive the real surface. Classify: `verified`, `best-effort`, or `reverted`.
+4. Run every check the repo declares, in `CONTRACT.md` § Rules order, plus the brief's `Verification`; verify behavior by hand last. Classify: `verified`, `best-effort`, or `reverted`.
 5. Commit in logical units: `<type>(<scope>): <what> (#N)`.
 6. Push and open a ready PR from the `ARTIFACTS.md` PR template, including the `Issue`, `Spec`, and `Brief` headers.
 7. Apply the author-push transition in `WATCH.md` § Transitions.

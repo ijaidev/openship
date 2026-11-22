@@ -24,7 +24,7 @@ Follow `REVIEW.md` § Scope, § Two axes, § Severity, § Quality checks, § Evi
 
 1. Pin the head SHA. Read the diff against the base.
 2. Map every requirement to pass, fail, or not verifiable. Cite evidence.
-3. Re-run at least one claimed command; use `config.commands` when present. For behavior, drive the real surface once.
+3. Re-run at least one claimed check; the declared set is per `CONTRACT.md` § Rules; drive the real surface once for behavior.
 4. Record findings with a concrete failure, spec violation, or exploit path.
 
 ## Verdict

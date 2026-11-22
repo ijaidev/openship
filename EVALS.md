@@ -15,7 +15,7 @@ Measure the workflow, not the vibes. Run evals only when changing the pack; they
 
 ## Tasks
 
-Use 6–10 small, real tasks spanning bugfix, feature, refactor, and docs. Each task needs a known-good outcome and a verification command. Keep them in a private repo; do not tune them to the pack.
+Use 6–10 small, real tasks spanning bugfix, feature, refactor, and docs. Each task needs a known-good outcome and a verification command or hands-on check. Keep them in a private repo; do not tune them to the pack.
 
 ## Protocol
 

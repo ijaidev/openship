@@ -44,8 +44,9 @@ Default: `config.autonomy`, seeded to `deliver`. Precedence: explicit user instr
 - One writer per branch: `os/<issue>-<slug>`. Claim the issue `os:in-progress` first, then push the branch before editing; a rejected push means another writer owns the issue; stop.
 - Claims: `os:in-progress` reserves the issue, the branch locks authorship, PR `os:in-review` locks review. Labels index; markers and SHAs are truth.
 - Labels: `gh api` REST; `gh pr edit` and `gh issue edit` fail on Projects-classic data.
-- Commands: `config.commands.{test,lint,build}`; `null` or missing means discover from the repo. Never invent a command.
-- Evidence before claims: command + observed output.
+- Commands: run every source that exists, in order — CI workflow → repo guidance (`AGENTS.md`, `CONTRIBUTING`, `README`) → package scripts → task targets (`Makefile`, `justfile`, `Taskfile`), deduped. Never invent one.
+- Verification: test, lint/typecheck, and build where declared, then a hands-on run last. A manual observation is `verified`; an attempted check that cannot complete is `best-effort`.
+- Evidence before claims: the command or run, plus what was observed.
 - Right-size: a mechanical change in ≤2 files, or a clear defect with a repro that restores specified behavior → ticket.
   New behavior, a change to specified behavior, or 3+ files → spec; a defect of that size → bugfix spec.
 - Never weaken a gate (test, skip, timeout, snapshot, CI, suppression) without human sign-off.

@@ -27,7 +27,7 @@ Review the head SHA, not the author's report. Read spec → ticket → brief →
 
 - A finding survives only when a run proves it. A spec violation is proved by quoting the spec.
 - A finding needs a concrete failure, a spec violation, or a plausible exploit path.
-- Do not trust the PR body; re-run at least one claimed command. For behavior, drive the surface; if you cannot, verdict `BLOCKED`, not `APPROVE`.
+- Do not trust the PR body; re-run at least one claimed check. For behavior, drive the surface; a hands-on observation is evidence. If you can neither run nor exercise it, verdict `BLOCKED`, not `APPROVE`.
 - Run focused tests when reading is insufficient. Do not re-run the full suite by reflex.
 - "Should work" is not evidence. "No findings" is valid; do not invent.
 

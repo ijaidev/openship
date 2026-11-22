@@ -12,7 +12,7 @@ One install per repo. Idempotent. No runner, scheduler, queue, or issues.
 - Confirm the repo root: `git rev-parse --show-toplevel`.
 - Resolve `assets/` relative to this `SKILL.md`, not the current directory.
 - Read an existing `.openship/config.json` and `AGENTS.md`; never assume a fresh repo.
-- Invalid `config.json`, or `config.version` other than `1` → stop and show it; never overwrite.
+- Invalid `config.json`, a non-integer `config.version`, or one newer than `assets/config.default.json` → stop and show it; never overwrite. Older versions are migrated during Apply.
 - Malformed `<!-- os:begin -->` / `<!-- os:end -->` markers → stop and show them.
 
 ## Plan
@@ -31,19 +31,16 @@ Build the full write plan before changing anything.
    - No markers → append one blank line, then the block.
    - Preserve every byte outside the markers.
    - Replace `<!-- os:version … -->` (empty or filled) with the version in `.openship/VERSION`; if no version exists, keep the existing marker.
-4. **Config.** Merge `assets/config.default.json` into `.openship/config.json`: existing keys win, missing keys are added. Never delete a key.
-5. **Commands.** Detect from the repo and propose one line:
-   - `package.json` scripts: `test`, `lint`, `build`
-   - `Makefile` targets of the same names
-   - `Cargo.toml`, `pyproject.toml`, `go.mod`, `justfile`
-   - Leave `null` when unknown. Never invent a command.
-6. **Labels.** Read `assets/labels.tsv` (tab-separated: name, color, description). When authenticated, compare with `gh label list`; create or update the set, never delete.
+4. **Config.** Merge `assets/config.default.json` into `.openship/config.json`: existing keys win, missing keys are added. Never delete a key, except retired keys (`commands`). Verification commands come from the repo (`CONTRACT.md` § Rules), so setup does not store them.
+   - `version` always becomes the default's. Migrate from the config's version upward (`1 → 2` removes `commands`); no known step → stop.
+5. **Labels.** Read `assets/labels.tsv` (tab-separated: name, color, description). When authenticated, compare with `gh label list`; create or update the set, never delete.
 
 ## Confirm
 
 - No writes, every reference identical to `assets/`, and every label exists with the expected color and description → print `OpenShip is up to date (<version>).` and stop.
 - Only missing files with no conflicts → apply; os-setup was explicitly invoked.
 - A changed reference, a changed `AGENTS.md` pointer, or a config value that would change behavior → show one combined diff and ask once.
+- Schema migration to the default version and deleting retired keys change no behavior: apply and report them; do not ask.
 - Never ask per file.
 
 ## Apply
@@ -65,7 +62,7 @@ done
 ```
 
 - Copy an approved reference explicitly before the check; the loop only creates missing files.
-- Write the merged `AGENTS.md` and `.openship/config.json`, with the detected commands in `config.json`.
+- Write the merged `AGENTS.md` and `.openship/config.json`. Migrate an older config to the default `version` before writing.
 - Create labels:
 
 ```bash
@@ -84,8 +81,8 @@ done < "$SKILL_DIR/assets/labels.tsv"
 Print, in this order:
 
 1. Files written / skipped.
-2. Labels applied, or skipped when `gh` is unavailable.
-3. Detected commands, or `discover` where unknown.
+2. Config: migrated to `<default version>` with retired keys removed, or unchanged.
+3. Labels applied, or skipped when `gh` is unavailable.
 4. Version, or `partial — version not bumped`.
 5. One next command:
    - fuzzy idea → `/os-grill`
