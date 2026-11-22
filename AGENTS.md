@@ -23,6 +23,7 @@ OpenShip is a pack of independent agent workflows for shipping software. This fi
 - Evidence over claims. Every workflow must be runnable alone.
 - Manual skills are user-invoked. `os-pr-watch` is the only automatic skill.
 - Do not add `disable-model-invocation` to workflow skills; it blocks prerequisite chaining. Manual is enforced by the description prefix and this file.
+- Skill format follows the Agent Skills spec (https://agentskills.io/specification) and the installed `skills` CLI. A skill is `skills/<name>/SKILL.md` with `name` + `description` frontmatter; add another spec field only when it carries a fact no other file owns.
 - Test discovery before committing:
 
 ```bash
