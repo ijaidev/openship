@@ -10,9 +10,9 @@ Reviewer mode (`CONTRACT.md` § Modes).
 ## Preflight
 
 - Read `.openship/CONTRACT.md`; absent → stop: `/os-setup` first.
-- Read `.openship/REVIEW.md`, `.openship/ARTIFACTS.md`, `.openship/WATCH.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
+- Read `.openship/REVIEW.md`, the PR, and its `Issue` / `Spec` / `Brief` links.
 - Never review your own PR. If you authored it, stop.
-- Claim the head per `WATCH.md` § Claims. An earlier live claim on that head → stop.
+- Read `WATCH.md` § Claims and claim the head. An earlier live claim on that head → stop.
 - Never change the issue state.
 - Read the artifacts in `CONTRACT.md` § Preflight order.
 - Missing links → search linked issues and commits. Still missing → quality-only review; state `Spec: none`.
@@ -29,7 +29,7 @@ Follow `REVIEW.md` § Scope, § Two axes, § Severity, § Quality checks, § Evi
 
 ## Verdict
 
-Choose `APPROVE`, `CHANGES`, or `BLOCKED` per `REVIEW.md` § Verdict. Post one `OS-REVIEW` comment from `ARTIFACTS.md`, including the review marker from `WATCH.md` § Markers.
+Choose `APPROVE`, `CHANGES`, or `BLOCKED` per `REVIEW.md` § Verdict. Read `ARTIFACTS.md` § Review; post one `OS-REVIEW` comment from that template, including the review marker from `WATCH.md` § Markers.
 
 Apply the verdict transition in `WATCH.md` § Transitions. If the repo requires a formal GitHub approval, submit `gh pr review --approve` only for `APPROVE`.
 
