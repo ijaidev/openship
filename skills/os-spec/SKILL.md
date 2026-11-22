@@ -19,7 +19,7 @@ Produce one spec. No code, no tickets.
 
 - Use the feature or bugfix template from `ARTIFACTS.md`. Follow its rules.
 - Set `Status: ready` and `Updated:` to now at creation.
-- Open questions that can change behavior → ask before creating. Never create a spec with unresolved behavior.
+- Open questions that can change behavior → ask before creating, one at a time, per `CONTRACT.md` § Questions. Never create a spec with unresolved behavior.
 
 ## Confirm and create
 

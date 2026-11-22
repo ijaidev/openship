@@ -18,7 +18,7 @@ One issue in, one route out. Read-only except labels, comments, and a reasoned c
 
 ## Classify
 
-Ask at most 3 questions, only when the answer changes the route.
+Ask at most 3; follow `CONTRACT.md` § Questions.
 
 | Signal | Route |
 |---|---|
