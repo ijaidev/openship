@@ -57,7 +57,7 @@ Formats, provenance, and per-artifact rules: `.openship/ARTIFACTS.md`.
 
 ## Labels
 
-Label vocabulary, transitions, and registry: `.openship/CONTRACT.md` § Labels.
+Label vocabulary and transitions: `.openship/WATCH.md` § Labels. Registry: `.openship/labels.tsv`.
 
 ## Repo layout
 

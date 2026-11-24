@@ -12,7 +12,7 @@ Read this before acting on a spec, ticket, or PR. If this file is missing, run `
 - Review: `OS-REVIEW` comment with head SHA + verdict.
 
 ## Labels
-- Runtime vocabulary and transitions: `WATCH.md` § Labels. Registry with colors and descriptions: `labels.tsv` in the os-setup skill.
+- Runtime vocabulary and transitions: `WATCH.md` § Labels. Registry with colors and descriptions: `.openship/labels.tsv`.
 - Never invent a label.
 
 ## Modes
@@ -56,4 +56,4 @@ Ask only when the answer changes the next action; one per turn; include a recomm
 - No subagents unless the user asks.
 
 ## References
-`.openship/ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`, `config.json`.
+`.openship/ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`, `labels.tsv`, `config.json`.

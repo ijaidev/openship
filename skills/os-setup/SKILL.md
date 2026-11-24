@@ -19,7 +19,7 @@ One install per repo. Idempotent. No runner, scheduler, queue, or issues.
 
 Build the full write plan before changing anything.
 
-1. **References.** `CONTRACT.md`, `ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`.
+1. **References.** `CONTRACT.md`, `ARTIFACTS.md`, `REVIEW.md`, `WATCH.md`, `DEBUG.md`, `labels.tsv`.
    - Missing → copy from `assets/`.
    - Present and identical → skip.
    - Present and different → approved → copy; declined → keep local and mark the install `partial`.
@@ -33,7 +33,7 @@ Build the full write plan before changing anything.
    - Replace `<!-- os:version … -->` (empty or filled) with the version in `.openship/VERSION`; if no version exists, keep the existing marker.
 4. **Config.** Merge `assets/config.default.json` into `.openship/config.json`: existing keys win, missing keys are added. Never delete a key, except retired keys (`commands`). Verification commands come from the repo (`CONTRACT.md` § Rules), so setup does not store them.
    - `version` always becomes the default's. Migrate from the config's version upward (`1 → 2` removes `commands`); no known step → stop.
-5. **Labels.** Read `assets/labels.tsv` (tab-separated: name, color, description). When authenticated, compare with `gh label list`; create or update the set, never delete.
+5. **Labels.** Registry is `labels.tsv` (tab-separated: name, color, description), installed with the references. When authenticated, compare with `gh label list`; create or update the set, never delete.
 
 ## Confirm
 
@@ -47,7 +47,7 @@ Build the full write plan before changing anything.
 
 ```bash
 SKILL_DIR="<absolute dir of this SKILL.md>"
-REFS="CONTRACT.md ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md"
+REFS="CONTRACT.md ARTIFACTS.md REVIEW.md WATCH.md DEBUG.md labels.tsv"
 mkdir -p .openship
 # Create missing references; copy approved diffs before this check.
 for f in $REFS; do
@@ -69,9 +69,10 @@ done
 while IFS=$'\t' read -r name color desc; do
   [ -z "$name" ] && continue
   gh label create "$name" --color "$color" --description "$desc" --force
-done < "$SKILL_DIR/assets/labels.tsv"
+done < .openship/labels.tsv
 ```
 
+- Apply labels from the installed `.openship/labels.tsv`, not `assets/`; a kept local edit stays authoritative.
 - If `gh` is missing or unauthenticated: write all files, skip labels, print the loop above.
 - Never delete labels that are not in the file. A repo may have its own labels.
 - Never commit, push, open issues, install CI, or create a GitHub Action.
